@@ -1,0 +1,6 @@
+Contrato PagoToken: 0x492460513c457bcef342681e8112eca4ad69bdcc
+Explorador:         https://base-sepolia.blockscout.com/address/0x492460513c457bcef342681e8112eca4ad69bdcc?tab=contract
+Tx deploy:          0xaa5d279b347d18b01f4aceb89e105d7ae3113a0e4f3c95299b03117aa43a8a2b
+Tx transfer:        0x5d0c4320c78aa38621d176107ca4f9ec876ac2fc25a81356336f712a204662c2
+Tx approve:         0xb686392e1881efcf956283be09541d068adea0921a9f924015afd5ec786b31d7
+Destino usado:      0x000000000000000000000000000000000000dEaD

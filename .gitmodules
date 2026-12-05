@@ -1,0 +1,3 @@
+[submodule "pasarela/lib/openzeppelin-contracts"]
+	path = pasarela/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts

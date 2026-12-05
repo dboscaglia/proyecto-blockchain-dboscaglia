@@ -1,0 +1,62 @@
+Compiling 1 files with Solc 0.8.39
+Solc 0.8.39 finished in 858.42ms
+Compiler run successful with warnings:
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+   --> lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol:125:29:
+    |
+125 |         (address recovered, RecoverError error, bytes32 errorArg) = tryRecover(hash, signature);
+    |                             ^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+   --> lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol:134:29:
+    |
+134 |         (address recovered, RecoverError error, bytes32 errorArg) = tryRecoverCalldata(hash, signature);
+    |                             ^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+   --> lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol:161:29:
+    |
+161 |         (address recovered, RecoverError error, bytes32 errorArg) = tryRecover(hash, r, vs);
+    |                             ^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+   --> lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol:203:29:
+    |
+203 |         (address recovered, RecoverError error, bytes32 errorArg) = tryRecover(hash, v, r, s);
+    |                             ^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+   --> lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol:273:26:
+    |
+273 |     function _throwError(RecoverError error, bytes32 errorArg) private pure {
+    |                          ^^^^^^^^^^^^^^^^^^
+
+
+Ran 6 tests for test/ImplantTraceToken.t.sol:ImplantTraceTokenTest
+[PASS] testFuzz_Transfer(uint256) (runs: 256, μ: 80049, ~: 80021)
+[PASS] test_ApproveAndTransferFrom() (gas: 135692)
+[PASS] test_EmitTransferEvent() (gas: 68185)
+[PASS] test_InitialSupplyGoesToOwner() (gas: 49540)
+[PASS] test_PermitEIP2612() (gas: 121781)
+[PASS] test_TransferRevertsIfInsufficientBalance() (gas: 50116)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 247.17ms (247.64ms CPU time)
+
+Ran 15 tests for test/PagoToken.t.sol:PagoTokenTest
+[PASS] testFuzz_Transfer(uint256) (runs: 256, μ: 91043, ~: 92177)
+[PASS] test_ApproveAndTransferFrom() (gas: 135687)
+[PASS] test_ApproveEmitsEvent() (gas: 67796)
+[PASS] test_EmitTransferEvent() (gas: 68390)
+[PASS] test_InitialSupplyGoesToOwner() (gas: 18453)
+[PASS] test_Metadata() (gas: 41329)
+[PASS] test_OwnerCanMint() (gas: 78990)
+[PASS] test_Permit() (gas: 116481)
+[PASS] test_RevertWhen_NonOwnerMints() (gas: 36919)
+[PASS] test_RevertWhen_PermitExpired() (gas: 54492)
+[PASS] test_RevertWhen_PermitReplayed() (gas: 140695)
+[PASS] test_RevertWhen_TransferFromExceedsAllowance() (gas: 89693)
+[PASS] test_RevertWhen_TransferInsufficientBalance() (gas: 39878)
+[PASS] test_RevertWhen_TransferToZeroAddress() (gas: 34447)
+[PASS] test_Transfer() (gas: 79872)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 246.90ms (249.57ms CPU time)
+
+Ran 2 test suites in 279.02ms (494.07ms CPU time): 21 tests passed, 0 failed, 0 skipped (21 total tests)

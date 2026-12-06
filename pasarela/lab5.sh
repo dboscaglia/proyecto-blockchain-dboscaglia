@@ -24,7 +24,7 @@ set -a; source .env; set +a
 RPC="$BASE_SEPOLIA_RPC_URL"
 guardar() { echo "$1=$2" >> "$ESTADO"; export "$1=$2"; }
 hash_de() { grep -oE '"transactionHash":"0x[0-9a-f]{64}"' | head -1 | grep -oE '0x[0-9a-f]{64}'; }
-verificado() { curl -sf --max-time 20 "https://sourcify.dev/server/v2/contract/84532/$1" | grep -q "\"match\":\"(exact_)?match\""; }
+verificado() { curl -sf --max-time 20 "https://sourcify.dev/server/v2/contract/84532/$1" | grep -qE "\"match\":\"(exact_)?match\""; }
 
 echo "== 1/7 Contraseña de '$CUENTA' (se pide UNA sola vez) =="
 PWFILE=$(mktemp /dev/shm/pw.XXXXXX); chmod 600 "$PWFILE"; trap 'rm -f "$PWFILE"' EXIT

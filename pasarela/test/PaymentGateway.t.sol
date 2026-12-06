@@ -192,12 +192,24 @@ contract PaymentGatewayTest is Test {
         assertTrue(gw.paid("order-1"));
     }
 
-    function testFuzz_feePlusNetEqualsAmount(uint256 amount, uint16 fee) public {
+    // Fuzz: el monto se reparte exacto entre comercio y comisión, sin perder ni crear tokens
+    function testFuzz_pay_splitsAmountExactly(uint256 amount, uint16 feeBps) public {
         amount = bound(amount, 1, 1_000e18);
-        fee = uint16(bound(fee, 0, gw.MAX_FEE_BPS()));
+        feeBps = uint16(bound(feeBps, 0, gw.MAX_FEE_BPS()));
         vm.prank(owner);
-        gw.setFeeBps(fee);
+        gw.setFeeBps(feeBps);
         _pay(amount, "order-1");
         assertEq(gw.pending(merchant) + gw.accruedFees(), amount);
+        assertEq(token.balanceOf(address(gw)), amount);
+    }
+
+    // Fuzz: nadie más que el comercio puede retirar su saldo
+    function testFuzz_withdraw_onlyOwnBalance(address stranger) public {
+        vm.assume(stranger != merchant); // descarte de 1 en 2^160: assume es razonable
+        _pay(100e18, "order-1");
+        vm.prank(stranger);
+        vm.expectRevert(PaymentGateway.NothingToWithdraw.selector);
+        gw.withdraw();
+        assertEq(gw.pending(merchant), 97.5e18);
     }
 }

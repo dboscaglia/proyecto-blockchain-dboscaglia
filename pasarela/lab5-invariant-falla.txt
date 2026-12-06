@@ -1,0 +1,44 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 128.00ms
+Compiler run successful!
+
+Ran 1 test for test/PaymentGateway.invariant.t.sol:PaymentGatewayInvariantTest
+[FAIL: assertion failed: 40 < 41] invariant_solvent
+	[Sequence] (original: 2, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/handlers/GatewayHandler.sol:GatewayHandler]0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9 calldata=pay(uint256,uint256,uint256) args=[0, 0, 40]
+
+PaymentGatewayInvariantTest invariants: 1/2 invariants broken
+[PASS] invariant_balanceMatchesAccounting
+[FAIL: assertion failed: 40 < 41] invariant_solvent
+ PaymentGatewayInvariantTest invariants (runs: 64, calls: 3200, reverts: 227)
+
+╭----------------+--------------+-------+---------+----------╮
+| Contract       | Selector     | Calls | Reverts | Discards |
++============================================================+
+| GatewayHandler | pay          | 1014  | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| GatewayHandler | withdraw     | 1062  | 219     | 0        |
+|----------------+--------------+-------+---------+----------|
+| GatewayHandler | withdrawFees | 1124  | 8       | 0        |
+╰----------------+--------------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 555.29ms (552.07ms CPU time)
+
+Ran 1 test suite in 567.61ms (555.29ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/PaymentGateway.invariant.t.sol:PaymentGatewayInvariantTest
+[FAIL: assertion failed: 40 < 41] invariant_solvent
+	[Sequence] (original: 2, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[test/handlers/GatewayHandler.sol:GatewayHandler]0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9 calldata=pay(uint256,uint256,uint256) args=[0, 0, 40]
+
+PaymentGatewayInvariantTest invariants: 1/2 invariants broken
+[PASS] invariant_balanceMatchesAccounting
+[FAIL: assertion failed: 40 < 41] invariant_solvent
+ PaymentGatewayInvariantTest invariants (runs: 64, calls: 3200, reverts: 227)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+
+Fuzz seed: 0x9eb9de1a1a879252e84d9d61d35bff00fe1e8b17d952d39d8fdbbb600931f8d0 (use `--fuzz-seed` to reproduce)

@@ -29,6 +29,15 @@ contract PaymentReceiptTest is Test {
         receipt.mintReceipt(alice, URI);
     }
 
+    function testFuzz_IdsAreSequential(uint8 n) public {
+        vm.startPrank(owner);
+        for (uint256 i = 0; i < n; i++) {
+            assertEq(receipt.mintReceipt(alice, URI), i);
+        }
+        vm.stopPrank();
+        assertEq(receipt.balanceOf(alice), n);
+    }
+
     // --- TESTS PROPIOS ---
 
     // 1. Test que verifica que el evento ReceiptIssued se emite correctamente

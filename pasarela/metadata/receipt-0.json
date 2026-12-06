@@ -1,19 +1,10 @@
 {
-  "name": "KSM TRACE - Recibo de Implante #0",
-  "description": "Certificado digital de trazabilidad para el implante registrado en KSM TRACE.",
-  "image": "ipfs://TU_CID_AQUI",
+  "name": "Recibo de pago #0",
+  "description": "Comprobante de un pago realizado en la pasarela de KSM TRACE.",
+  "image": "ipfs://bafkreictl66tppjp3htwlnyrkavwbdksbr5wlxdylqk2baynbnby7urit4",
   "attributes": [
-    {
-      "trait_type": "Proyecto",
-      "value": "KSM TRACE"
-    },
-    {
-      "trait_type": "Token",
-      "value": "KSM"
-    },
-    {
-      "trait_type": "Estado",
-      "value": "Verificado"
-    }
+    { "trait_type": "Token de pago", "value": "PAGO" },
+    { "trait_type": "Red", "value": "Base Sepolia" },
+    { "trait_type": "Monto", "value": "10" }
   ]
 }

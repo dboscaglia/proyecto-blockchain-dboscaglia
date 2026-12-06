@@ -1,0 +1,5 @@
+$ cast call $NFT "tokenURI(uint256)(string)" 0 --rpc-url $BASE_SEPOLIA_RPC_URL
+"ipfs://bafkreihdch7dp7tvg7ohlrsqyqmdr5kpw4pkcrxwag72zuzrbl22b36r6y"
+
+$ cast call $NFT "ownerOf(uint256)(address)" 0 --rpc-url $BASE_SEPOLIA_RPC_URL
+0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A

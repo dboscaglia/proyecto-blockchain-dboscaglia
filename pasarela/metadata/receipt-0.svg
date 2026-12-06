@@ -1,0 +1,25 @@
+<svg width="300" height="450" viewBox="0 0 300 450" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fondo del recibo -->
+  <rect x="10" y="10" width="280" height="430" rx="15" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+  
+  <!-- Encabezado con marca KSM TRACE -->
+  <text x="150" y="50" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1e293b">KSM TRACE</text>
+  <text x="150" y="70" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#64748b" letter-spacing="1">CERTIFIED IMPLANT RECORD</text>
+  <line x1="30" y1="90" x2="270" y2="90" stroke="#cbd5e1" stroke-width="2"/>
+  
+  <!-- Detalles -->
+  <text x="30" y="120" font-family="monospace" font-size="13" fill="#334155">TOKEN ID: #8842-X99</text>
+  <text x="30" y="145" font-family="monospace" font-size="13" fill="#334155">DATE: 2026-12-05</text>
+  <text x="30" y="170" font-family="monospace" font-size="13" fill="#334155">STATUS: ON-CHAIN</text>
+  
+  <!-- QR Code Simulado -->
+  <rect x="90" y="210" width="120" height="120" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+  <rect x="105" y="225" width="35" height="35" fill="#1e293b"/>
+  <rect x="160" y="225" width="35" height="35" fill="#1e293b"/>
+  <rect x="105" y="280" width="35" height="35" fill="#1e293b"/>
+  
+  <!-- Footer -->
+  <rect x="10" y="360" width="280" height="80" rx="0" fill="#f1f5f9"/>
+  <text x="150" y="390" font-family="Arial" font-size="12" text-anchor="middle" fill="#475569">ImplantTrace Security Protocol</text>
+  <text x="150" y="415" font-family="Arial" font-size="14" text-anchor="middle" font-weight="bold" fill="#2563eb">VERIFIED BY KSM</text>
+</svg>

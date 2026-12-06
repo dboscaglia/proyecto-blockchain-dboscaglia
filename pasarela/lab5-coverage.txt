@@ -1,0 +1,102 @@
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+Compiling 70 files with Solc 0.8.24
+Solc 0.8.24 finished in 1.24s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> script/DeployImplantTraceToken.s.sol:10:12:
+   |
+10 |         (, address deployer,) = vm.readCallers();
+   |            ^^^^^^^^^^^^^^^^
+
+Analysing contracts...
+Running tests...
+
+Ran 2 tests for test/ImplantTraceToken.t.sol:ImplantTraceTokenTest
+[PASS] test_MintAndTokenURI() (gas: 138699)
+[PASS] test_RevertWhen_MintNotOwner() (gas: 37351)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.07ms (513.56µs CPU time)
+
+Ran 15 tests for test/PagoToken.t.sol:PagoTokenTest
+[PASS] testFuzz_Transfer(uint256) (runs: 256, μ: 90320, ~: 92155)
+[PASS] test_ApproveAndTransferFrom() (gas: 135696)
+[PASS] test_ApproveEmitsEvent() (gas: 67799)
+[PASS] test_EmitTransferEvent() (gas: 68395)
+[PASS] test_InitialSupplyGoesToOwner() (gas: 18454)
+[PASS] test_Metadata() (gas: 42057)
+[PASS] test_OwnerCanMint() (gas: 78993)
+[PASS] test_Permit() (gas: 116677)
+[PASS] test_RevertWhen_NonOwnerMints() (gas: 37083)
+[PASS] test_RevertWhen_PermitExpired() (gas: 53231)
+[PASS] test_RevertWhen_PermitReplayed() (gas: 140897)
+[PASS] test_RevertWhen_TransferFromExceedsAllowance() (gas: 90004)
+[PASS] test_RevertWhen_TransferInsufficientBalance() (gas: 40188)
+[PASS] test_RevertWhen_TransferToZeroAddress() (gas: 34612)
+[PASS] test_Transfer() (gas: 79879)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 319.43ms (323.75ms CPU time)
+
+Ran 17 tests for test/PaymentGateway.t.sol:PaymentGatewayTest
+[PASS] testFuzz_pay_splitsAmountExactly(uint256,uint16) (runs: 256, μ: 438812, ~: 442987)
+[PASS] testFuzz_withdraw_onlyOwnBalance(address) (runs: 256, μ: 414041, ~: 414041)
+[PASS] test_RevertWhen_FeeTooHigh() (gas: 536300)
+[PASS] test_RevertWhen_NoAllowance() (gas: 120206)
+[PASS] test_RevertWhen_NonOwnerSetsFee() (gas: 36182)
+[PASS] test_RevertWhen_OrderAlreadyPaid() (gas: 464076)
+[PASS] test_RevertWhen_Paused() (gas: 123924)
+[PASS] test_RevertWhen_PermitExpired() (gas: 412918)
+[PASS] test_RevertWhen_WithdrawFeesInvalid() (gas: 73727)
+[PASS] test_RevertWhen_ZeroAmountOrZeroMerchant() (gas: 77997)
+[PASS] test_payWithPermit_fallsBackToAllowance() (gas: 414769)
+[PASS] test_payWithPermit_validSignature() (gas: 669798)
+[PASS] test_pay_creditsMerchantAndMintsReceipt() (gas: 423912)
+[PASS] test_pay_emitsPaymentReceived() (gas: 383780)
+[PASS] test_unpause_allowsPayAgain() (gas: 442737)
+[PASS] test_withdrawFees_onlyOwner() (gas: 483435)
+[PASS] test_withdraw_thenNothingToWithdraw() (gas: 490879)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 722.40ms (1.11s CPU time)
+
+Ran 7 tests for test/PaymentReceipt.t.sol:PaymentReceiptTest
+[PASS] testFuzz_IdsAreSequential(uint8) (runs: 256, μ: 7409644, ~: 903075)
+[PASS] test_EmitReceiptIssued() (gas: 192210)
+[PASS] test_MinterMintsReceipt() (gas: 215247)
+[PASS] test_RevertWhen_NonMinterMints() (gas: 66800)
+[PASS] test_RevertWhen_NonOwnerSetsMinterOrURI() (gas: 63672)
+[PASS] test_RevertWhen_QueryingNonExistentToken() (gas: 11590)
+[PASS] test_SetMinterEmitsEvent() (gas: 50792)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 762.14ms (762.20ms CPU time)
+
+Ran 1 test for test/PaymentGateway.invariant.t.sol:PaymentGatewayInvariantTest
+[PASS]
+PaymentGatewayInvariantTest invariants:
+[PASS] invariant_balanceMatchesAccounting
+[PASS] invariant_solvent
+ PaymentGatewayInvariantTest invariants (runs: 64, calls: 3200, reverts: 0)
+
+╭----------------+--------------+-------+---------+----------╮
+| Contract       | Selector     | Calls | Reverts | Discards |
++============================================================+
+| GatewayHandler | pay          | 1022  | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| GatewayHandler | withdraw     | 1076  | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| GatewayHandler | withdrawFees | 1102  | 0       | 0        |
+╰----------------+--------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.97s (1.97s CPU time)
+
+Ran 5 test suites in 1.98s (3.78s CPU time): 42 tests passed, 0 failed, 0 skipped (42 total tests)
+
+╭---------------------------+-----------------+-----------------+-----------------+----------------╮
+| File                      | % Lines         | % Statements    | % Branches      | % Funcs        |
++==================================================================================================+
+| src/ImplantTraceToken.sol | 75.00% (6/8)    | 66.67% (4/6)    | N/A (0/0)       | 75.00% (3/4)   |
+|---------------------------+-----------------+-----------------+-----------------+----------------|
+| src/PagoToken.sol         | 100.00% (6/6)   | 100.00% (3/3)   | N/A (0/0)       | 100.00% (3/3)  |
+|---------------------------+-----------------+-----------------+-----------------+----------------|
+| src/PaymentGateway.sol    | 100.00% (41/41) | 100.00% (46/46) | 100.00% (10/10) | 100.00% (8/8)  |
+|---------------------------+-----------------+-----------------+-----------------+----------------|
+| src/PaymentReceipt.sol    | 87.50% (14/16)  | 84.62% (11/13)  | 100.00% (1/1)   | 83.33% (5/6)   |
+|---------------------------+-----------------+-----------------+-----------------+----------------|
+| Total                     | 94.37% (67/71)  | 94.12% (64/68)  | 100.00% (11/11) | 90.48% (19/21) |
+╰---------------------------+-----------------+-----------------+-----------------+----------------╯

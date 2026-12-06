@@ -126,6 +126,24 @@ contract PaymentGatewayTest is Test {
         assertEq(gw.accruedFees(), 0);
     }
 
+    function test_RevertWhen_WithdrawFeesInvalid() public {
+        vm.startPrank(owner);
+        vm.expectRevert(PaymentGateway.NothingToWithdraw.selector);
+        gw.withdrawFees(owner);
+        vm.expectRevert(PaymentGateway.ZeroAddress.selector);
+        gw.withdrawFees(address(0));
+        vm.stopPrank();
+    }
+
+    function test_unpause_allowsPayAgain() public {
+        vm.startPrank(owner);
+        gw.pause();
+        gw.unpause();
+        vm.stopPrank();
+        _pay(1e18, "order-1");
+        assertTrue(gw.paid("order-1"));
+    }
+
     // Pausa
     function test_RevertWhen_Paused() public {
         vm.prank(owner);

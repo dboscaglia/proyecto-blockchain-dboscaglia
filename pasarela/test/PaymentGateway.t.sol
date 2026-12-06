@@ -2,147 +2,202 @@
 pragma solidity ^0.8.24;
 
 import {Test} from "forge-std/Test.sol";
+import {IERC20Errors} from "@openzeppelin/contracts/interfaces/draft-IERC6093.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
+import {PaymentGateway, IReceiptNFT} from "../src/PaymentGateway.sol";
 import {PagoToken} from "../src/PagoToken.sol";
 import {PaymentReceipt} from "../src/PaymentReceipt.sol";
-import {PaymentGateway, IReceiptNFT} from "../src/PaymentGateway.sol";
 
+/// Montos en e18 como en la consigna; PAGO tiene 6 decimales pero deal escribe el saldo directo.
 contract PaymentGatewayTest is Test {
+    PaymentGateway gw;
     PagoToken token;
     PaymentReceipt nft;
-    PaymentGateway gw;
     address owner = makeAddr("owner");
     address merchant = makeAddr("merchant");
-    address payer;
-    uint256 payerPk;
-    bytes32 constant ORDER = keccak256("orden-1");
+    address alice = makeAddr("alice");
+
+    bytes32 constant PERMIT_TYPEHASH =
+        keccak256("Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)");
 
     function setUp() public {
-        (payer, payerPk) = makeAddrAndKey("payer");
         token = new PagoToken(owner, 0);
         nft = new PaymentReceipt(owner);
-        gw = new PaymentGateway(token, IReceiptNFT(address(nft)), owner, 250); // 2,5 %
+        gw = new PaymentGateway(token, IReceiptNFT(address(nft)), owner, 250);
         vm.startPrank(owner);
-        nft.setReceiptURI("ipfs://cid");
+        nft.setReceiptURI("ipfs://bafkreihdch7dp7tvg7ohlrsqyqmdr5kpw4pkcrxwag72zuzrbl22b36r6y");
         nft.setMinter(address(gw));
         vm.stopPrank();
-        deal(address(token), payer, 1_000e6);
+        deal(address(token), alice, 1_000e18);
     }
 
-    function _pay(uint256 amount, bytes32 ref) internal returns (uint256) {
-        vm.startPrank(payer);
+    function _pay(uint256 amount, bytes32 ref) internal returns (uint256 id) {
+        vm.startPrank(alice);
         token.approve(address(gw), amount);
-        uint256 id = gw.pay(merchant, amount, ref);
-        vm.stopPrank();
-        return id;
-    }
-
-    function test_PaySplitsFeeAndMintsReceipt() public {
-        vm.startPrank(payer);
-        token.approve(address(gw), 100e6);
-        vm.expectEmit(true, true, true, true);
-        emit PaymentGateway.PaymentReceived(ORDER, payer, merchant, 100e6, 2.5e6, 0);
-        uint256 id = gw.pay(merchant, 100e6, ORDER);
-        vm.stopPrank();
-        assertEq(gw.pending(merchant), 97.5e6);
-        assertEq(gw.accruedFees(), 2.5e6);
-        assertTrue(gw.paid(ORDER));
-        assertEq(nft.ownerOf(id), payer);
-        assertEq(token.balanceOf(address(gw)), 100e6);
-    }
-
-    function test_RevertWhen_OrderPaidTwice() public {
-        _pay(100e6, ORDER);
-        vm.startPrank(payer);
-        token.approve(address(gw), 100e6);
-        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.OrderAlreadyPaid.selector, ORDER));
-        gw.pay(merchant, 100e6, ORDER);
+        id = gw.pay(merchant, amount, ref);
         vm.stopPrank();
     }
 
-    function test_RevertWhen_BadInputs() public {
-        vm.startPrank(payer);
-        vm.expectRevert(PaymentGateway.ZeroAddress.selector);
-        gw.pay(address(0), 1e6, ORDER);
+    function _signPermit(uint256 pk, address signer, uint256 value, uint256 deadline)
+        internal
+        view
+        returns (uint8 v, bytes32 r, bytes32 s)
+    {
+        bytes32 structHash =
+            keccak256(abi.encode(PERMIT_TYPEHASH, signer, address(gw), value, token.nonces(signer), deadline));
+        bytes32 digest = keccak256(abi.encodePacked("\x19\x01", token.DOMAIN_SEPARATOR(), structHash));
+        (v, r, s) = vm.sign(pk, digest);
+    }
+
+    function test_pay_creditsMerchantAndMintsReceipt() public {
+        vm.startPrank(alice);
+        token.approve(address(gw), 100e18);
+        uint256 id = gw.pay(merchant, 100e18, "order-1");
+        vm.stopPrank();
+
+        assertEq(nft.ownerOf(id), alice);
+        assertEq(gw.pending(merchant), 97.5e18);
+        assertEq(gw.accruedFees(), 2.5e18);
+        assertTrue(gw.paid("order-1"));
+        assertEq(token.balanceOf(address(gw)), 100e18);
+    }
+
+    // Evento
+    function test_pay_emitsPaymentReceived() public {
+        vm.startPrank(alice);
+        token.approve(address(gw), 100e18);
+        vm.expectEmit(true, true, true, true, address(gw));
+        emit PaymentGateway.PaymentReceived("order-1", alice, merchant, 100e18, 2.5e18, 0);
+        gw.pay(merchant, 100e18, "order-1");
+        vm.stopPrank();
+    }
+
+    // Sin allowance
+    function test_RevertWhen_NoAllowance() public {
+        vm.prank(alice);
+        vm.expectRevert(
+            abi.encodeWithSelector(IERC20Errors.ERC20InsufficientAllowance.selector, address(gw), 0, 100e18)
+        );
+        gw.pay(merchant, 100e18, "order-1");
+    }
+
+    // Orden duplicada
+    function test_RevertWhen_OrderAlreadyPaid() public {
+        _pay(100e18, "order-1");
+        vm.startPrank(alice);
+        token.approve(address(gw), 100e18);
+        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.OrderAlreadyPaid.selector, bytes32("order-1")));
+        gw.pay(merchant, 100e18, "order-1");
+        vm.stopPrank();
+    }
+
+    // Monto cero (y comercio cero)
+    function test_RevertWhen_ZeroAmountOrZeroMerchant() public {
+        vm.startPrank(alice);
         vm.expectRevert(PaymentGateway.ZeroAmount.selector);
-        gw.pay(merchant, 0, ORDER);
+        gw.pay(merchant, 0, "order-1");
+        vm.expectRevert(PaymentGateway.ZeroAddress.selector);
+        gw.pay(address(0), 1e18, "order-1");
         vm.stopPrank();
     }
 
-    function test_RevertWhen_ConstructorInvalid() public {
-        vm.expectRevert(PaymentGateway.ZeroAddress.selector);
-        new PaymentGateway(token, IReceiptNFT(address(0)), owner, 0);
-        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.FeeTooHigh.selector, 1001, 1000));
-        new PaymentGateway(token, IReceiptNFT(address(nft)), owner, 1001);
-    }
-
-    function test_MerchantWithdrawsOnce() public {
-        _pay(100e6, ORDER);
-        vm.prank(merchant);
+    // Retiro (pull over push)
+    function test_withdraw_thenNothingToWithdraw() public {
+        _pay(100e18, "order-1");
+        vm.startPrank(merchant);
         gw.withdraw();
-        assertEq(token.balanceOf(merchant), 97.5e6);
+        assertEq(token.balanceOf(merchant), 97.5e18);
         assertEq(gw.pending(merchant), 0);
-        vm.prank(merchant);
         vm.expectRevert(PaymentGateway.NothingToWithdraw.selector);
         gw.withdraw();
+        vm.stopPrank();
     }
 
-    function test_OwnerWithdrawsFees() public {
-        _pay(100e6, ORDER);
+    function test_withdrawFees_onlyOwner() public {
+        _pay(100e18, "order-1");
+        vm.prank(alice);
+        vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, alice));
+        gw.withdrawFees(alice);
+
         vm.prank(owner);
         gw.withdrawFees(owner);
-        assertEq(token.balanceOf(owner), 2.5e6);
+        assertEq(token.balanceOf(owner), 2.5e18);
         assertEq(gw.accruedFees(), 0);
     }
 
-    function test_PayWithPermit() public {
-        uint256 deadline = block.timestamp + 1 hours;
-        bytes32 structHash = keccak256(
-            abi.encode(
-                keccak256("Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)"),
-                payer, address(gw), 100e6, token.nonces(payer), deadline
-            )
-        );
-        (uint8 v, bytes32 r, bytes32 s) =
-            vm.sign(payerPk, keccak256(abi.encodePacked("\x19\x01", token.DOMAIN_SEPARATOR(), structHash)));
-        vm.prank(payer);
-        gw.payWithPermit(merchant, 100e6, ORDER, deadline, v, r, s);
-        assertEq(gw.pending(merchant), 97.5e6);
-    }
-
-    function test_PayWithPermitFallsBackToAllowance() public {
-        vm.startPrank(payer);
-        token.approve(address(gw), 100e6);
-        gw.payWithPermit(merchant, 100e6, ORDER, block.timestamp, 0, bytes32(0), bytes32(0)); // firma inválida
-        vm.stopPrank();
-        assertTrue(gw.paid(ORDER));
-    }
-
-    function test_PauseBlocksPay() public {
+    // Pausa
+    function test_RevertWhen_Paused() public {
         vm.prank(owner);
         gw.pause();
-        vm.startPrank(payer);
-        token.approve(address(gw), 1e6);
+        vm.startPrank(alice);
+        token.approve(address(gw), 1e18);
         vm.expectRevert(Pausable.EnforcedPause.selector);
-        gw.pay(merchant, 1e6, ORDER);
+        gw.pay(merchant, 1e18, "order-1");
         vm.stopPrank();
     }
 
-    function test_SetFeeBps() public {
-        vm.startPrank(owner);
-        gw.setFeeBps(1_000);
-        assertEq(gw.feeBps(), 1_000);
-        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.FeeTooHigh.selector, 1001, 1000));
+    // Control de acceso y tope de comisión
+    function test_RevertWhen_NonOwnerSetsFee() public {
+        vm.prank(alice);
+        vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, alice));
+        gw.setFeeBps(100);
+    }
+
+    function test_RevertWhen_FeeTooHigh() public {
+        vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.FeeTooHigh.selector, 1_001, 1_000));
         gw.setFeeBps(1_001);
-        vm.stopPrank();
+
+        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.FeeTooHigh.selector, 1_001, 1_000));
+        new PaymentGateway(token, IReceiptNFT(address(nft)), owner, 1_001);
+        vm.expectRevert(PaymentGateway.ZeroAddress.selector);
+        new PaymentGateway(token, IReceiptNFT(address(0)), owner, 0);
     }
 
-    function testFuzz_FeePlusNetEqualsAmount(uint96 amount, uint16 fee) public {
-        amount = uint96(bound(amount, 1, 1_000e6));
-        fee = uint16(bound(fee, 0, 1_000));
+    // Permit y tiempo
+    function test_payWithPermit_validSignature() public {
+        (address signer, uint256 pk) = makeAddrAndKey("signer");
+        deal(address(token), signer, 100e18);
+        uint256 deadline = block.timestamp + 1 hours;
+        (uint8 v, bytes32 r, bytes32 s) = _signPermit(pk, signer, 100e18, deadline);
+
+        vm.prank(signer);
+        uint256 id = gw.payWithPermit(merchant, 100e18, "order-1", deadline, v, r, s);
+        assertEq(nft.ownerOf(id), signer);
+        assertEq(gw.pending(merchant), 97.5e18);
+        assertEq(token.nonces(signer), 1);
+    }
+
+    function test_RevertWhen_PermitExpired() public {
+        (address signer, uint256 pk) = makeAddrAndKey("signer");
+        deal(address(token), signer, 100e18);
+        uint256 deadline = block.timestamp + 1 hours;
+        (uint8 v, bytes32 r, bytes32 s) = _signPermit(pk, signer, 100e18, deadline);
+
+        vm.warp(deadline + 1);
+        // el permit vencido falla dentro del try/catch y pay revierte por falta de allowance
+        vm.prank(signer);
+        vm.expectRevert(
+            abi.encodeWithSelector(IERC20Errors.ERC20InsufficientAllowance.selector, address(gw), 0, 100e18)
+        );
+        gw.payWithPermit(merchant, 100e18, "order-1", deadline, v, r, s);
+    }
+
+    function test_payWithPermit_fallsBackToAllowance() public {
+        vm.startPrank(alice);
+        token.approve(address(gw), 100e18);
+        gw.payWithPermit(merchant, 100e18, "order-1", block.timestamp, 0, bytes32(0), bytes32(0));
+        vm.stopPrank();
+        assertTrue(gw.paid("order-1"));
+    }
+
+    function testFuzz_feePlusNetEqualsAmount(uint256 amount, uint16 fee) public {
+        amount = bound(amount, 1, 1_000e18);
+        fee = uint16(bound(fee, 0, gw.MAX_FEE_BPS()));
         vm.prank(owner);
         gw.setFeeBps(fee);
-        _pay(amount, ORDER);
+        _pay(amount, "order-1");
         assertEq(gw.pending(merchant) + gw.accruedFees(), amount);
     }
 }

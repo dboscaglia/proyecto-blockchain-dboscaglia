@@ -1,20 +1,23 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import {ERC20Permit} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol";
-import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
 
-contract ImplantTraceToken is ERC20, ERC20Permit, Ownable {
-    constructor(address initialOwner, uint256 initialSupply)
-        ERC20("Implant Traceability Token", "ITRC")
-        ERC20Permit("Implant Traceability Token")
-        Ownable(initialOwner)
-    {
-        _mint(initialOwner, initialSupply);
+contract ImplantTraceToken is ERC721, ERC721URIStorage, Ownable {
+    constructor() ERC721("KSM TRACE", "KSM") Ownable(msg.sender) {}
+
+    function safeMint(address to, uint256 tokenId, string memory uri) public onlyOwner {
+        _safeMint(to, tokenId);
+        _setTokenURI(tokenId, uri);
     }
 
-    function decimals() public pure override returns (uint8) {
-        return 18;
+    function tokenURI(uint256 tokenId) public view override(ERC721, ERC721URIStorage) returns (string memory) {
+        return super.tokenURI(tokenId);
+    }
+
+    function supportsInterface(bytes4 interfaceId) public view override(ERC721, ERC721URIStorage) returns (bool) {
+        return super.supportsInterface(interfaceId);
     }
 }

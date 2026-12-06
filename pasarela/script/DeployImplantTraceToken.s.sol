@@ -8,7 +8,7 @@ contract DeployImplantTraceToken is Script {
     function run() external returns (ImplantTraceToken token) {
         vm.startBroadcast();
         (, address deployer,) = vm.readCallers();
-        token = new ImplantTraceToken(deployer, 1_000_000e18);
+        token = new ImplantTraceToken();
         vm.stopBroadcast();
         console.log("ImplantTraceToken desplegado en:", address(token));
         console.log("Owner:", token.owner());

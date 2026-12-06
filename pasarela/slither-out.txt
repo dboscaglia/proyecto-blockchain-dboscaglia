@@ -1,0 +1,4 @@
+'forge clean' running (wd: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela)
+INFO:Slither:. analyzed (35 contracts with 102 detectors), 0 result(s) found

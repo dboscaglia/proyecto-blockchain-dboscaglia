@@ -1,0 +1,28 @@
+'forge clean' running (wd: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela)
+INFO:Printers:
+Compiled with Foundry
+Total number of contracts in source files: 3
+Number of contracts in dependencies: 32
+Source lines of code (SLOC) in source files: 57
+Source lines of code (SLOC) in dependencies: 2340
+Number of  assembly lines: 0
+Number of optimization issues: 0
+Number of informational issues: 0
+Number of low issues: 0
+Number of medium issues: 0
+Number of high issues: 0
+
+ERCs: ERC2612, ERC20, ERC721, ERC165
+
++-------------------+-------------+---------------+--------------------+--------------+-----------+
+| Name              | # functions | ERCS          | ERC20 info         | Complex code | Features  |
++-------------------+-------------+---------------+--------------------+--------------+-----------+
+| ImplantTraceToken | 63          | ERC165,ERC721 |                    | No           |           |
+| PagoToken         | 56          | ERC20,ERC2612 | ∞ Minting          | No           | Ecrecover |
+|                   |             |               | Approve Race Cond. |              |           |
+|                   |             |               |                    |              |           |
+| PaymentReceipt    | 63          | ERC165,ERC721 |                    | No           |           |
++-------------------+-------------+---------------+--------------------+--------------+-----------+
+INFO:Slither:. analyzed (35 contracts)

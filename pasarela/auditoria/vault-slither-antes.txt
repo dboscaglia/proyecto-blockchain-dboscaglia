@@ -1,0 +1,21 @@
+'forge clean' running (wd: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela)
+INFO:Detectors:
+Detector: reentrancy-eth
+Reentrancy in VulnerableVault.withdraw() (src/VulnerableVault.sol#12-18):
+	External calls:
+	- (ok,None) = msg.sender.call{value: amount}() (src/VulnerableVault.sol#15)
+	State variables written after the call(s):
+	- balances[msg.sender] = 0 (src/VulnerableVault.sol#17)
+	VulnerableVault.balances (src/VulnerableVault.sol#6) can be used in cross function reentrancies:
+	- VulnerableVault.balances (src/VulnerableVault.sol#6)
+	- VulnerableVault.deposit() (src/VulnerableVault.sol#8-10)
+	- VulnerableVault.withdraw() (src/VulnerableVault.sol#12-18)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in VulnerableVault.withdraw() (src/VulnerableVault.sol#12-18):
+	- (ok,None) = msg.sender.call{value: amount}() (src/VulnerableVault.sol#15)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (36 contracts with 102 detectors), 2 result(s) found

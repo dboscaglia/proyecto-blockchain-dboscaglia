@@ -8,51 +8,72 @@ import {PaymentReceipt} from "../src/PaymentReceipt.sol";
 contract PaymentReceiptTest is Test {
     PaymentReceipt receipt;
     address owner = makeAddr("owner");
+    address gateway = makeAddr("gateway");
     address alice = makeAddr("alice");
     string constant URI = "ipfs://bafyExampleCid/receipt-0.json";
 
     function setUp() public {
         receipt = new PaymentReceipt(owner);
+        vm.startPrank(owner);
+        receipt.setReceiptURI(URI);
+        receipt.setMinter(gateway);
+        vm.stopPrank();
     }
 
-    function test_OwnerMintsReceipt() public {
-        vm.prank(owner);
-        uint256 id = receipt.mintReceipt(alice, URI);
+    function test_MinterMintsReceipt() public {
+        vm.prank(gateway);
+        uint256 id = receipt.mintReceipt(alice);
         assertEq(id, 0);
         assertEq(receipt.ownerOf(0), alice);
         assertEq(receipt.tokenURI(0), URI);
     }
 
-    function test_RevertWhen_NonOwnerMints() public {
-        vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, alice));
+    /// Otra cuenta (incluso el owner) no puede acuñar: solo el gateway.
+    function test_RevertWhen_NonMinterMints() public {
+        vm.expectRevert(abi.encodeWithSelector(PaymentReceipt.NotMinter.selector, alice));
         vm.prank(alice);
-        receipt.mintReceipt(alice, URI);
+        receipt.mintReceipt(alice);
+
+        vm.expectRevert(abi.encodeWithSelector(PaymentReceipt.NotMinter.selector, owner));
+        vm.prank(owner);
+        receipt.mintReceipt(alice);
+    }
+
+    function test_RevertWhen_NonOwnerSetsMinterOrURI() public {
+        vm.startPrank(alice);
+        vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, alice));
+        receipt.setMinter(alice);
+        vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, alice));
+        receipt.setReceiptURI("ipfs://otro");
+        vm.stopPrank();
+    }
+
+    function test_SetMinterEmitsEvent() public {
+        vm.expectEmit(true, false, false, false);
+        emit PaymentReceipt.MinterUpdated(alice);
+        vm.prank(owner);
+        receipt.setMinter(alice);
+        assertEq(receipt.minter(), alice);
     }
 
     function testFuzz_IdsAreSequential(uint8 n) public {
-        vm.startPrank(owner);
+        vm.startPrank(gateway);
         for (uint256 i = 0; i < n; i++) {
-            assertEq(receipt.mintReceipt(alice, URI), i);
+            assertEq(receipt.mintReceipt(alice), i);
         }
         vm.stopPrank();
         assertEq(receipt.balanceOf(alice), n);
     }
 
-    // --- TESTS PROPIOS ---
-
-    // 1. Test que verifica que el evento ReceiptIssued se emite correctamente
     function test_EmitReceiptIssued() public {
-        vm.prank(owner);
-        // Esperamos que se emita el evento: (checkTopic1, checkTopic2, checkData)
+        vm.prank(gateway);
         vm.expectEmit(true, true, false, true);
         emit PaymentReceipt.ReceiptIssued(0, alice, URI);
-        receipt.mintReceipt(alice, URI);
+        receipt.mintReceipt(alice);
     }
 
-    // 2. Test que verifica que consultar un ID inexistente revierte
     function test_RevertWhen_QueryingNonExistentToken() public {
-        // ERC721 revierte con "ERC721NonexistentToken" cuando el token no existe
-        vm.expectRevert(); 
+        vm.expectRevert();
         receipt.ownerOf(999);
     }
 }

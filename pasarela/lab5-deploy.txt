@@ -1,0 +1,56 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Return ==
+gateway: contract PaymentGateway 0xA974E07236C7F0C3E7CC311b7036209027f0c798
+
+== Logs ==
+  PaymentGateway: 0xA974E07236C7F0C3E7CC311b7036209027f0c798
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 84532
+
+Estimated max fee per gas: 0.011 gwei
+Estimated base fee per gas: 0.005 gwei
+Estimated max priority fee per gas: 0.001 gwei
+
+Estimated total gas used for script: 1322234
+
+Estimated amount required: 0.000014544574 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Deployed contracts (chain 84532):
+  PaymentGateway  0xA974E07236C7F0C3E7CC311b7036209027f0c798
+##
+Start verification for (1) contracts
+Start verifying contract `0xA974E07236C7F0C3E7CC311b7036209027f0c798` deployed on base-sepolia
+EVM version: cancun
+Compiler version: 0.8.24
+Optimizations:    200
+Constructor args: 000000000000000000000000492460513c457bcef342681e8112eca4ad69bdcc00000000000000000000000035d2080f06c450ec9e74607f3683304e9760703d0000000000000000000000003e92219a4cd8fefa888ef2cb2cb11a5b57b9675a00000000000000000000000000000000000000000000000000000000000000fa
+
+Verifying on sourcify...
+Submitting verification for [PaymentGateway] 0xA974E07236C7F0C3E7CC311b7036209027f0c798.
+Submitted contract for verification:
+	Verification Job ID: `69907447-7425-4255-9bb6-734aa81b5975`
+	URL: https://sourcify.dev/server/verify-ui/jobs/69907447-7425-4255-9bb6-734aa81b5975
+
+Waiting for sourcify verification result...
+Warning: Verification is still pending...; waiting 5 seconds before trying again (4 tries remaining)
+Contract successfully verified:
+Status: `exact_match`
+All (1) contracts were verified!
+
+Transactions saved to: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela/broadcast/DeployGateway.s.sol/84532/run-latest.json
+
+Sensitive values saved to: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela/cache/DeployGateway.s.sol/84532/run-latest.json
+

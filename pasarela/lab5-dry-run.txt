@@ -1,0 +1,33 @@
+Compiling 57 files with Solc 0.8.24
+Solc 0.8.24 finished in 1.36s
+Compiler run successful!
+Script ran successfully.
+
+== Return ==
+gateway: contract PaymentGateway 0xA974E07236C7F0C3E7CC311b7036209027f0c798
+
+== Logs ==
+  PaymentGateway: 0xA974E07236C7F0C3E7CC311b7036209027f0c798
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 84532
+
+Estimated max fee per gas: 0.011 gwei
+Estimated base fee per gas: 0.005 gwei
+Estimated max priority fee per gas: 0.001 gwei
+
+Estimated total gas used for script: 1322234
+
+Estimated amount required: 0.000014544574 ETH
+
+==========================
+
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+Transactions saved to: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela/broadcast/DeployGateway.s.sol/84532/dry-run/run-latest.json
+
+Sensitive values saved to: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela/cache/DeployGateway.s.sol/84532/dry-run/run-latest.json
+

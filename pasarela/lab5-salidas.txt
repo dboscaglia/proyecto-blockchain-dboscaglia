@@ -1,0 +1,10 @@
+$ cast call $RECEIPT_ADDRESS "minter()(address)"
+0xA974E07236C7F0C3E7CC311b7036209027f0c798
+$ cast call $RECEIPT_ADDRESS "receiptURI()(string)"
+"ipfs://bafkreihdch7dp7tvg7ohlrsqyqmdr5kpw4pkcrxwag72zuzrbl22b36r6y"
+$ cast call $GATEWAY_ADDRESS "pending(address)(uint256)" 0x000000000000000000000000000000000000bEEF
+9750000000000000000 [9.75e18]
+$ cast call $GATEWAY_ADDRESS "accruedFees()(uint256)"
+250000000000000000 [2.5e17]
+$ cast call $RECEIPT_ADDRESS "ownerOf(uint256)(address)" 0
+0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A

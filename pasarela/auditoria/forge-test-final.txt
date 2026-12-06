@@ -1,0 +1,71 @@
+Compiling 60 files with Solc 0.8.39
+Solc 0.8.39 finished in 1.03s
+Compiler run successful with warnings:
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+   --> lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol:125:29:
+    |
+125 |         (address recovered, RecoverError error, bytes32 errorArg) = tryRecover(hash, signature);
+    |                             ^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+   --> lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol:134:29:
+    |
+134 |         (address recovered, RecoverError error, bytes32 errorArg) = tryRecoverCalldata(hash, signature);
+    |                             ^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+   --> lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol:161:29:
+    |
+161 |         (address recovered, RecoverError error, bytes32 errorArg) = tryRecover(hash, r, vs);
+    |                             ^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+   --> lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol:203:29:
+    |
+203 |         (address recovered, RecoverError error, bytes32 errorArg) = tryRecover(hash, v, r, s);
+    |                             ^^^^^^^^^^^^^^^^^^
+
+Warning (6335): "error" will be promoted to keyword in the future and will not be allowed as an identifier anymore.
+   --> lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol:273:26:
+    |
+273 |     function _throwError(RecoverError error, bytes32 errorArg) private pure {
+    |                          ^^^^^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/ImplantTraceToken.t.sol:ImplantTraceTokenTest
+[PASS] test_MintAndTokenURI() (gas: 138239)
+[PASS] test_RevertWhen_MintNotOwner() (gas: 37350)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.05ms (413.70µs CPU time)
+
+Ran 2 tests for test/VulnerableVault.t.sol:VulnerableVaultTest
+[PASS] test_HonestWithdraw() (gas: 45961)
+[PASS] test_RevertWhen_ReentrancyAttack() (gas: 92102)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.09ms (465.20µs CPU time)
+
+Ran 15 tests for test/PagoToken.t.sol:PagoTokenTest
+[PASS] testFuzz_Transfer(uint256) (runs: 256, μ: 90932, ~: 92177)
+[PASS] test_ApproveAndTransferFrom() (gas: 135687)
+[PASS] test_ApproveEmitsEvent() (gas: 67796)
+[PASS] test_EmitTransferEvent() (gas: 68390)
+[PASS] test_InitialSupplyGoesToOwner() (gas: 18453)
+[PASS] test_Metadata() (gas: 41329)
+[PASS] test_OwnerCanMint() (gas: 78990)
+[PASS] test_Permit() (gas: 116481)
+[PASS] test_RevertWhen_NonOwnerMints() (gas: 36919)
+[PASS] test_RevertWhen_PermitExpired() (gas: 54492)
+[PASS] test_RevertWhen_PermitReplayed() (gas: 140695)
+[PASS] test_RevertWhen_TransferFromExceedsAllowance() (gas: 89693)
+[PASS] test_RevertWhen_TransferInsufficientBalance() (gas: 39878)
+[PASS] test_RevertWhen_TransferToZeroAddress() (gas: 34447)
+[PASS] test_Transfer() (gas: 79872)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 326.78ms (330.15ms CPU time)
+
+Ran 5 tests for test/PaymentReceipt.t.sol:PaymentReceiptTest
+[PASS] testFuzz_IdsAreSequential(uint8) (runs: 256, μ: 3969681, ~: 596459)
+[PASS] test_EmitReceiptIssued() (gas: 186357)
+[PASS] test_OwnerMintsReceipt() (gas: 208946)
+[PASS] test_RevertWhen_NonOwnerMints() (gas: 38112)
+[PASS] test_RevertWhen_QueryingNonExistentToken() (gas: 11479)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 468.64ms (468.22ms CPU time)
+
+Ran 4 test suites in 487.59ms (799.56ms CPU time): 24 tests passed, 0 failed, 0 skipped (24 total tests)

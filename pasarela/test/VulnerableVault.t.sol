@@ -48,17 +48,14 @@ contract VulnerableVaultTest is Test {
         vm.deal(mallory, 1 ether);
     }
 
-    /// El atacante deposita 1 ETH y se lleva los 10 ETH de Alice y Bob.
-    function test_ReentrancyAttackStealsFunds() public {
+    /// Antes del parche (commit dd508d3) este ataque se llevaba 11 ETH.
+    /// Con CEI + ReentrancyGuard la reentrada revierte y el ataque completo falla.
+    function test_RevertWhen_ReentrancyAttack() public {
         vm.prank(mallory);
+        vm.expectRevert(bytes("transfer failed"));
         attacker.attack{value: 1 ether}();
 
-        console.log("Depositado por el atacante:", uint256(1 ether));
-        console.log("Balance final del atacante:", address(attacker).balance);
-        console.log("Balance final del vault:   ", address(vault).balance);
-
-        assertGt(address(attacker).balance, 1 ether, "el atacante no robo nada");
-        assertEq(address(vault).balance, 0);
+        assertEq(address(vault).balance, 10 ether, "los fondos de Alice y Bob siguen en el vault");
     }
 
     function test_HonestWithdraw() public {

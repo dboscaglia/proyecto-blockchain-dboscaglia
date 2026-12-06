@@ -1,0 +1,75 @@
+
+src\VulnerableVault.sol
+   4:1  warning  Import in src\VulnerableVault.sol doesn't exist in: @openzeppelin/contracts/utils/ReentrancyGuard.sol  import-path-check
+   7:1  warning  Missing @title tag in contract 'VulnerableVault'                                                       use-natspec
+   7:1  warning  Missing @author tag in contract 'VulnerableVault'                                                      use-natspec
+   7:1  warning  Missing @notice tag in contract 'VulnerableVault'                                                      use-natspec
+   8:5  warning  Missing @notice tag in variable 'balances'                                                             use-natspec
+  10:5  warning  Missing @notice tag in function 'deposit'                                                              use-natspec
+  14:5  warning  Missing @notice tag in function 'withdraw'                                                             use-natspec
+  17:9  warning  GC: Use Custom Errors instead of require statements                                                    gas-custom-errors
+  22:9  warning  GC: Use Custom Errors instead of require statements                                                    gas-custom-errors
+
+src\PaymentReceipt.sol
+   4:1   warning  Import in src\PaymentReceipt.sol doesn't exist in: @openzeppelin/contracts/token/ERC721/ERC721.sol                       import-path-check
+   5:1   warning  Import in src\PaymentReceipt.sol doesn't exist in: @openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol  import-path-check
+   6:1   warning  Import in src\PaymentReceipt.sol doesn't exist in: @openzeppelin/contracts/access/Ownable.sol                            import-path-check
+   9:1   warning  Missing @title tag in contract 'PaymentReceipt'                                                                          use-natspec
+   9:1   warning  Missing @author tag in contract 'PaymentReceipt'                                                                         use-natspec
+  12:5   warning  Missing @notice tag in event 'ReceiptIssued'                                                                             use-natspec
+  12:5   warning  Missing @param tag in event 'ReceiptIssued'                                                                              use-natspec
+  12:5   warning  Mismatch in @param names for event 'ReceiptIssued'. Expected: [tokenId, to, uri], Found: []                              use-natspec
+  14:5   warning  Explicitly mark visibility in function (Set ignoreConstructors to true if using solidity >=0.7.0)                        func-visibility
+  16:5   warning  Missing @notice tag in function 'mintReceipt'                                                                            use-natspec
+  16:5   warning  Missing @param tag in function 'mintReceipt'                                                                             use-natspec
+  16:5   warning  Mismatch in @param names for function 'mintReceipt'. Expected: [to, uri], Found: []                                      use-natspec
+  16:5   warning  Missing @return tag in function 'mintReceipt'                                                                            use-natspec
+  16:5   warning  Mismatch in @return names for function 'mintReceipt'. Expected: [tokenId], Found: []                                     use-natspec
+  17:19  warning  GC: For [ _nextTokenId ] variable, increment/decrement by 1 using: [ ++variable ] to save gas                            gas-increment-by-one
+  23:5   warning  Missing @notice tag in function 'tokenURI'                                                                               use-natspec
+  23:5   warning  Missing @param tag in function 'tokenURI'                                                                                use-natspec
+  23:5   warning  Mismatch in @param names for function 'tokenURI'. Expected: [tokenId], Found: []                                         use-natspec
+  27:5   warning  Missing @notice tag in function 'supportsInterface'                                                                      use-natspec
+  27:5   warning  Missing @param tag in function 'supportsInterface'                                                                       use-natspec
+  27:5   warning  Mismatch in @param names for function 'supportsInterface'. Expected: [interfaceId], Found: []                            use-natspec
+
+src\PagoToken.sol
+   4:1  warning  Import in src\PagoToken.sol doesn't exist in: @openzeppelin/contracts/token/ERC20/ERC20.sol                   import-path-check
+   5:1  warning  Import in src\PagoToken.sol doesn't exist in: @openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol  import-path-check
+   6:1  warning  Import in src\PagoToken.sol doesn't exist in: @openzeppelin/contracts/access/Ownable.sol                      import-path-check
+  12:1  warning  Missing @author tag in contract 'PagoToken'                                                                   use-natspec
+  13:5  warning  Explicitly mark visibility in function (Set ignoreConstructors to true if using solidity >=0.7.0)             func-visibility
+  22:5  warning  Missing @param tag in function 'mint'                                                                         use-natspec
+  22:5  warning  Mismatch in @param names for function 'mint'. Expected: [to, amount], Found: []                               use-natspec
+  26:5  warning  Missing @notice tag in function 'decimals'                                                                    use-natspec
+
+src\ImplantTraceToken.sol
+   4:1  warning  global import of path @openzeppelin/contracts/token/ERC721/ERC721.sol is not allowed. Specify names to import individually or bind all exports of the module into a name (import "path" as Name)                       no-global-import
+   4:1  warning  Import in src\ImplantTraceToken.sol doesn't exist in: @openzeppelin/contracts/token/ERC721/ERC721.sol                                                                                                                  import-path-check
+   5:1  warning  global import of path @openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol is not allowed. Specify names to import individually or bind all exports of the module into a name (import "path" as Name)  no-global-import
+   5:1  warning  Import in src\ImplantTraceToken.sol doesn't exist in: @openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol                                                                                             import-path-check
+   6:1  warning  global import of path @openzeppelin/contracts/access/Ownable.sol is not allowed. Specify names to import individually or bind all exports of the module into a name (import "path" as Name)                            no-global-import
+   6:1  warning  Import in src\ImplantTraceToken.sol doesn't exist in: @openzeppelin/contracts/access/Ownable.sol                                                                                                                       import-path-check
+   8:1  warning  Missing @title tag in contract 'ImplantTraceToken'                                                                                                                                                                     use-natspec
+   8:1  warning  Missing @author tag in contract 'ImplantTraceToken'                                                                                                                                                                    use-natspec
+   8:1  warning  Missing @notice tag in contract 'ImplantTraceToken'                                                                                                                                                                    use-natspec
+   9:5  warning  Explicitly mark visibility in function (Set ignoreConstructors to true if using solidity >=0.7.0)                                                                                                                      func-visibility
+  11:5  warning  Missing @notice tag in function 'safeMint'                                                                                                                                                                             use-natspec
+  11:5  warning  Missing @param tag in function 'safeMint'                                                                                                                                                                              use-natspec
+  11:5  warning  Mismatch in @param names for function 'safeMint'. Expected: [to, tokenId, uri], Found: []                                                                                                                              use-natspec
+  16:5  warning  Missing @notice tag in function 'tokenURI'                                                                                                                                                                             use-natspec
+  16:5  warning  Missing @param tag in function 'tokenURI'                                                                                                                                                                              use-natspec
+  16:5  warning  Mismatch in @param names for function 'tokenURI'. Expected: [tokenId], Found: []                                                                                                                                       use-natspec
+  20:5  warning  Missing @notice tag in function 'supportsInterface'                                                                                                                                                                    use-natspec
+  20:5  warning  Missing @param tag in function 'supportsInterface'                                                                                                                                                                     use-natspec
+  20:5  warning  Mismatch in @param names for function 'supportsInterface'. Expected: [interfaceId], Found: []                                                                                                                          use-natspec
+
+✖ 57 problems (0 errors, 57 warnings)
+
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ ===>      NEW  500+ Formal Verification security checks → Free scan: https://bit.ly/dowsers     <=== │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ ===>  Smart contract Audits by Protofire  |  Book a https://calendly.com/vitaliy-chernov/30min  <=== │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────┘
+

@@ -11,8 +11,16 @@ GATEWAY=0xA974E07236C7F0C3E7CC311b7036209027f0c798
 MERCHANT=0x000000000000000000000000000000000000bEEF
 
 if [ "${1:-}" != "--sin-mint" ]; then
-  echo "== 1. Mint de 100 PAGO (100 * 10^6) a tu cuenta (pide la contraseña de curso-dapps) =="
-  cast send $TOKEN "mint(address,uint256)" $OWNER 100000000 --account curso-dapps --rpc-url $RPC | grep -E "transactionHash|status"
+  echo "== 1. Mint de 100 PAGO (100 * 10^6) a tu cuenta =="
+  PWFILE=$(mktemp /dev/shm/pw.XXXXXX); chmod 600 "$PWFILE"; trap 'rm -f "$PWFILE"' EXIT
+  for intento in 1 2 3; do
+    read -rsp "Contraseña de curso-dapps (no se ve al escribir): " PW; echo
+    printf '%s' "$PW" > "$PWFILE"; unset PW
+    cast wallet address --account curso-dapps --password-file "$PWFILE" >/dev/null 2>&1 && { echo "Contraseña correcta."; break; }
+    echo "Contraseña incorrecta (intento $intento de 3)."
+    [ "$intento" = 3 ] && { echo "!! Revisá la contraseña y volvé a correr."; exit 1; }
+  done
+  cast send $TOKEN "mint(address,uint256)" $OWNER 100000000 --account curso-dapps --password-file "$PWFILE" --rpc-url $RPC | grep -E "transactionHash|status"
 fi
 
 echo; echo "== 2. Saldo con cast (compará con la app) =="

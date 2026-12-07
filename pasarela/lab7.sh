@@ -7,8 +7,9 @@ export PATH="$HOME/.foundry/bin:$PATH"
 cd "$(dirname "$0")"
 R=https://sepolia.base.org
 OWNER=0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A
-TOKEN=0x492460513C457bcEF342681e8112ecA4aD69BdCC
-GATEWAY=0xA974E07236C7F0C3E7CC311b7036209027f0c798
+[ -f lab7-estado.txt ] && source lab7-estado.txt   # direcciones del deploy del Lab 7
+TOKEN=${TOKEN:-0x492460513C457bcEF342681e8112ecA4aD69BdCC}
+GATEWAY=${GATEWAY:-0xA974E07236C7F0C3E7CC311b7036209027f0c798}
 MONTO=10000000   # 10 PAGO (6 decimales)
 OUT=lab7-gas-retiros.txt
 

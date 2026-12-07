@@ -19,30 +19,57 @@ Pago de prueba con cast (10 PAGO al comercio `0x…bEEF`, orden `lab7-orden-1`):
 - pay: `0x2bb2f21edf008b257213c8b2989d74ccf7f10439578ec0e2b2d40962f7f7b20a`
 - `minter()` = gateway; recibo #0 a `0x3E92…675A` con el URI del Lab 3; `pending(comercio)` = 9,75 PAGO; `accruedFees` = 0,25 PAGO.
 
-## Gas medido en transacciones reales (deploy del Lab 5)
+## Parte C: gas y costo estimado en mainnet
 
-Gas usado según `cast receipt`. El costo incluye la comisión de L2 (gasUsed × precio) y la de L1 (l1Fee).
-Precio de gas en Base Sepolia: 0,005–0,006 gwei.
+Datos del día (lunes 7/12/2026, 17:19 UTC):
 
-| Operación | Transacción | Gas usado | Costo (ETH) |
-|---|---|---:|---:|
-| Deploy PagoToken | [`0xaa5d279b…`](https://sepolia.basescan.org/tx/0xaa5d279b347d18b01f4aceb89e105d7ae3113a0e4f3c95299b03117aa43a8a2b) | 1.906.004 | 0.000009530 |
-| Deploy PaymentReceipt | [`0x5affc84a…`](https://sepolia.basescan.org/tx/0x5affc84a3cc90adbd6fbcec6abadc01cfed5efa18827aabbf6b76869cb976ae5) | 1.438.439 | 0.000007192 |
-| Deploy PaymentGateway | [`0xf615899c…`](https://sepolia.basescan.org/tx/0xf615899c80a2491367d7bc9dd271711c93c34242432a45fe59f876bffdcfd198) | 845.476 | 0.000005073 |
-| setMinter | [`0xa0b7f2e5…`](https://sepolia.basescan.org/tx/0xa0b7f2e599c83d2d23c625caf341cc0f8f7c9ac19bb965eaaeb4608fcecdf9cb) | 47.335 | 0.000000284 |
-| setReceiptURI | [`0x9cd9b287…`](https://sepolia.basescan.org/tx/0x9cd9b28706dcf347d5aa93ad272e41510093f1cbef4ffa05e1f26dc108db0178) | 114.199 | 0.000000685 |
-| mint PAGO | [`0x650c4a7c…`](https://sepolia.basescan.org/tx/0x650c4a7c2564fcce8e859f843c0ffcb6ca4d129f35871c1303c3356e2762a692) | 37.051 | 0.000000222 |
-| approve (cast) | [`0x63c67c53…`](https://sepolia.basescan.org/tx/0x63c67c537e06be54fa670766fef8c3f2976d5657fb3c28247210cc735eafe91d) | 46.951 | 0.000000282 |
-| pay (cast. recibo #0) | [`0x815b0200…`](https://sepolia.basescan.org/tx/0x815b02000deb6709ff342d9a2062e775a530c0d8b7b5f2560393327e551a106c) | 309.459 | 0.000001857 |
-| transfer PAGO | [`0x5d0c4320…`](https://sepolia.basescan.org/tx/0x5d0c4320c78aa38621d176107ca4f9ec876ac2fc25a81356336f712a204662c2) | 51.903 | 0.000000311 |
-| approve (app) | [`0xab9aba22…`](https://sepolia.basescan.org/tx/0xab9aba22d0c757666570add6972ae3bd30cff2876ccf69a61a5b3d9ece062997) | 209.640 | 0.000001258 |
-| pay (app. recibo #2) | [`0x0ca3a573…`](https://sepolia.basescan.org/tx/0x0ca3a57339b0ab295c710dca591644119112804d5f2751fc17a97472abfba5e2) | 389.506 | 0.000002337 |
+| Dato | Valor | Fuente |
+|---|---|---|
+| Gas Ethereum mainnet (Standard) | 0,299 gwei | https://etherscan.io/gastracker (consultado 7/12/2026 17:19 UTC) |
+| Gas Base mainnet (Standard) | 0,005 gwei | https://basescan.org/gastracker (consultado 7/12/2026 17:19 UTC) |
+| L1 data fee típico en Base mainnet | 3,6 × 10⁻⁹ ETH por transacción (mediana) | Recibos del bloque 67.368.025 de Base mainnet con `cast rpc eth_getBlockReceipts` contra https://mainnet.base.org (20 transacciones con `l1Fee`; p25–p75: 3,6–4,0 × 10⁻⁹ ETH) |
+| Precio del ETH | US$ 1.457,16 | https://etherscan.io/chart/etherprice (encabezado de Etherscan, 7/12/2026 17:19 UTC) |
 
-Observaciones:
-- Los deploys son lo más caro (PagoToken 1,9 M de gas, por incluir ERC20Permit y Ownable).
-- `pay` cuesta ~310 k de gas: transfiere el token, actualiza el saldo pendiente y la comisión, y acuña el NFT con su URI (lo más caro).
-- Desde la app, `approve` y `pay` gastan más (210 k y 390 k) porque la wallet usa una cuenta inteligente:
-  la transacción pasa por un contrato intermediario que agrega su propio costo.
-- Con el gas a 0,006 gwei, un pago completo (approve + pay) cuesta menos de 0,000003 ETH.
+Fórmulas: Ethereum `costo_ETH = gasUsed × 0,299 / 1e9`; Base `costo_ETH = gasUsed × 0,005 / 1e9 + l1_data_fee`.
 
-Salida cruda: `pasarela/lab7-gas-onchain.txt`. `withdraw` y `withdrawFees` se miden con `pasarela/lab7.sh`.
+**Supuesto del L1 data fee (estimación):** para las operaciones chicas se usa la mediana observada en Base mainnet (3,6 × 10⁻⁹ ETH).
+Los deploys mandan mucho más bytecode, así que esa mediana se escala por la relación entre el `l1Fee` del deploy y el de una
+transacción chica (`approve`) en Base Sepolia. El `l1Fee` de la testnet depende del precio de los blobs de la testnet y no es
+representativo de mainnet: solo se usa como proporción entre transacciones.
+
+| Operación | gasUsed | Fuente del gasUsed | Ethereum (ETH) | Ethereum (USD) | Base (ETH) | Base (USD) | Ethereum / Base |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Deploy PagoToken | 1.095.134 | [Base Sepolia](https://sepolia.basescan.org/tx/0x874cefb102c93825a01de88fca35d2532e5c5a8974b3e16c4f792515f68e1a1f) | 0,00032745 | 0,4771 | 0,000005602 | 0,008163 | 58× |
+| Deploy PaymentReceipt | 1.438.439 | [Base Sepolia](https://sepolia.basescan.org/tx/0xc0fcc2644ebb20c6aeddee9688b09954fa696002fa973f475ee78c0c82ad5e20) | 0,00043009 | 0,6267 | 0,000007343 | 0,010700 | 59× |
+| Deploy PaymentGateway | 845.476 | [Base Sepolia](https://sepolia.basescan.org/tx/0x4cbcea27bc52c75fba18bf15bbe79b63123d167f93cbed0a9ce5716f846fa65d) | 0,00025280 | 0,3684 | 0,000004316 | 0,006289 | 59× |
+| setMinter | 47.323 | [Base Sepolia](https://sepolia.basescan.org/tx/0x90ac0109c5cfb583c3241b6a61770ad2353d5405102c555a242ca4d3c68f7a95) | 0,00001415 | 0,0206 | 0,000000240 | 0,000350 | 59× |
+| setReceiptURI | 114.199 | [Base Sepolia](https://sepolia.basescan.org/tx/0xccf2a8f7823e0b3076c8bedf2c82548c37ba8e65487dbafe9c719d7623f87bb3) | 0,00003415 | 0,0498 | 0,000000576 | 0,000839 | 59× |
+| mint PAGO | 36.411 | [Base Sepolia](https://sepolia.basescan.org/tx/0xc00e87e1d801126f676368ee0107c8000d0acf0696325ac12b2267d4016fbda8) | 0,00001089 | 0,0159 | 0,000000186 | 0,000271 | 59× |
+| approve (cast) | 46.342 | [Base Sepolia](https://sepolia.basescan.org/tx/0xe4327ddd78382c46272f1b7627546a52d7da3fe3b8427c60d62487b73315e98d) | 0,00001386 | 0,0202 | 0,000000235 | 0,000343 | 59× |
+| pay (cast) | 313.193 | [Base Sepolia](https://sepolia.basescan.org/tx/0x2bb2f21edf008b257213c8b2989d74ccf7f10439578ec0e2b2d40962f7f7b20a) | 0,00009364 | 0,1365 | 0,000001570 | 0,002287 | 60× |
+| approve (app, smart account) | 209.640 | [Base Sepolia](https://sepolia.basescan.org/tx/0xab9aba22d0c757666570add6972ae3bd30cff2876ccf69a61a5b3d9ece062997) | 0,00006268 | 0,0913 | 0,000001053 | 0,001534 | 60× |
+| pay (app, smart account) | 389.506 | [Base Sepolia](https://sepolia.basescan.org/tx/0x0ca3a57339b0ab295c710dca591644119112804d5f2751fc17a97472abfba5e2) | 0,00011646 | 0,1697 | 0,000001953 | 0,002846 | 60× |
+| withdraw (comercio) | 43.541 | forge --gas-report (promedio) | 0,00001302 | 0,0190 | 0,000000221 | 0,000323 | 59× |
+| withdrawFees (owner) | 51.481 | forge --gas-report (promedio) | 0,00001539 | 0,0224 | 0,000000261 | 0,000380 | 59× |
+
+Las filas «app, smart account» son el mismo approve y pay hechos desde la interfaz con una wallet de cuenta inteligente, que suma el costo de su contrato intermediario.
+
+### Escenario de negocio: 1.000 pagos
+
+Cada pago son dos transacciones del pagador: `approve` (46.342 gas) + `pay` (313.193 gas) = 359.535 gas (valores reales de Base Sepolia).
+
+| Red | Costo por pago | 1.000 pagos | Sobre un pago promedio de US$ 20 |
+|---|---:|---:|---:|
+| Ethereum mainnet | 0,00010750 ETH = US$ 0,157 | US$ 157 | 0,78 % |
+| Base mainnet | 0,000001805 ETH = US$ 0,00263 | US$ 2,63 | 0,013 % |
+
+Supuesto: pago promedio de US$ 20 (un servicio de trazabilidad de un implante en KSM TRACE).
+
+**¿Tiene sentido cobrar en cada red? ¿Quién absorbe el costo?**
+Con el gas de hoy (0,299 gwei, muy bajo para Ethereum), un pago en mainnet cuesta ~US$ 0,16: el 0,78 % de un pago de US$ 20,
+aceptable pero frágil. El costo es lineal en el precio del gas: si subiera a 10 gwei (hipótesis), cada pago costaría ~US$ 5,2
+(26 % del monto) y cobrar pagos chicos dejaría de tener sentido. En Base el pago cuesta ~US$ 0,003 (0,013 %), unas 60 veces menos,
+y sigue siendo despreciable aunque el gas se multiplique. En este diseño el gas de `approve` y `pay` lo paga quien paga; el comercio
+solo paga `withdraw`, que gracias al patrón pull hace una vez para muchos pagos. En Ethereum el comercio tendría que subsidiarlo
+(meta-transacciones o paymaster) o poner un monto mínimo; en Base el pagador lo puede absorber sin notarlo, o el comercio lo puede
+patrocinar con un paymaster para mejorar la experiencia. `payWithPermit` ahorraría además la transacción de `approve`.

@@ -19,6 +19,14 @@ Pago de prueba con cast (10 PAGO al comercio `0x…bEEF`, orden `lab7-orden-1`):
 - pay: `0x2bb2f21edf008b257213c8b2989d74ccf7f10439578ec0e2b2d40962f7f7b20a`
 - `minter()` = gateway; recibo #0 a `0x3E92…675A` con el URI del Lab 3; `pending(comercio)` = 9,75 PAGO; `accruedFees` = 0,25 PAGO.
 
+## Parte B: frontend publicado
+
+- URL pública (Vercel, Root Directory `web`, variables `NEXT_PUBLIC_*` cargadas en el proyecto): https://proyecto-blockchain-dboscaglia.vercel.app/
+- Pago completo desde el navegador con una wallet distinta a la del deploy (`0x2363…326c`, a la que se le acuñaron PAGO con `pasarela/mint-a.sh`):
+  - approve: [`0xcb50233b…fb2e`](https://sepolia.basescan.org/tx/0xcb50233b345fb37a3430a610d341bf9238ec36f6e383d1c4aa8be365331afb2e)
+  - pay (10 PAGO, comisión 0,25, recibo #1): [`0x78eeab01…b561`](https://sepolia.basescan.org/tx/0x78eeab0172d8f2b193746d928037e9247d506dc965eaee322f9a1302da14b561)
+  - `ownerOf(1)` del NFT = `0x236342721Fc8042AdA92B66F633D5658aFA4326c`.
+
 ## Parte C: gas y costo estimado en mainnet
 
 Datos del día (lunes 7/12/2026, 17:19 UTC):

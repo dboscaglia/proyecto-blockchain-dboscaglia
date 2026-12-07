@@ -100,3 +100,4 @@ patrocinar con un paymaster para mejorar la experiencia. `payWithPermit` ahorrar
   - pay 10 PAGO: [`0xa1d1466f…6aec`](https://sepolia.basescan.org/tx/0xa1d1466f6c63763bd24f5d230b53ba0cbf2c37517d31cf8edcb6b7459b776aec)
   - refund 9,75 PAGO: [`0xf59f696b…86c0`](https://sepolia.basescan.org/tx/0xf59f696b1d3425c2c0663b5af352b0e16b581670a001a20f7772668a58ea86c0)
   - Después: `payments(orden).refunded` = true, `pending(comercio)` = 0, `minter()` = gateway v2.
+- Pago desde la URL de Vercel con el gateway v2 (frontend actualizado): [`0x55c2aea0…d808`](https://sepolia.basescan.org/tx/0x55c2aea0983a350f6d449b2e806de016a23f75b9435039ea0c33eb6a0e95d808)

@@ -30,8 +30,11 @@ representativo de mainnet: solo se usa como proporción entre transacciones.
 | pay (app, smart account) | 389.506 | [Base Sepolia](https://sepolia.basescan.org/tx/0x0ca3a57339b0ab295c710dca591644119112804d5f2751fc17a97472abfba5e2) | 0,00011646 | 0,1697 | 0,000001953 | 0,002846 | 60× |
 | withdraw (comercio) | 43.541 | forge --gas-report (promedio) | 0,00001302 | 0,0190 | 0,000000221 | 0,000323 | 59× |
 | withdrawFees (owner) | 51.481 | forge --gas-report (promedio) | 0,00001539 | 0,0224 | 0,000000261 | 0,000380 | 59× |
+| pay (v2, guarda el pago) | 324.000 | [Base Sepolia](https://sepolia.basescan.org/tx/0xa1d1466f6c63763bd24f5d230b53ba0cbf2c37517d31cf8edcb6b7459b776aec) | 0,00009688 | 0,1412 | 0,000001624 | 0,002366 | 60× |
+| refund (v2, comercio) | 50.845 | [Base Sepolia](https://sepolia.basescan.org/tx/0xf59f696b1d3425c2c0663b5af352b0e16b581670a001a20f7772668a58ea86c0) | 0,00001520 | 0,0222 | 0,000000258 | 0,000376 | 59× |
 
 Las filas «app, smart account» son el mismo approve y pay hechos desde la interfaz con una wallet de cuenta inteligente, que suma el costo de su contrato intermediario.
+Las filas «v2» son del gateway con reembolsos (extensión): `pay` sube ~11 k de gas porque guarda los datos del pago para poder reembolsarlo.
 
 ### Escenario de negocio: 1.000 pagos
 

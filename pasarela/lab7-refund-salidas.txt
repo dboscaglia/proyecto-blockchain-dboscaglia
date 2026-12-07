@@ -1,0 +1,13 @@
+$ cast call $NFT "minter()(address)"
+0x6618aA98B17946Ee3f717EBa0381D03d2a2bB3Df
+$ cast call $GATEWAY2 "payments(bytes32)" 0xb81c0439a72f6b7ad1381a8d78502076a9e5727f1b22c6c9b1ac54f06950835a
+0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A
+1796668977 [1.796e9]
+true
+0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A
+9750000 [9.75e6]
+$ cast call $GATEWAY2 "pending(address)(uint256)" $OWNER
+0
+gasUsed approve: 46354
+gasUsed pay (v2): 324000
+gasUsed refund: 50845

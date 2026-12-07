@@ -1,0 +1,58 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 1.14s
+Compiler run successful!
+Script ran successfully.
+
+== Return ==
+gateway: contract PaymentGateway 0x6618aA98B17946Ee3f717EBa0381D03d2a2bB3Df
+
+== Logs ==
+  PaymentGateway: 0x6618aA98B17946Ee3f717EBa0381D03d2a2bB3Df
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 84532
+
+Estimated max fee per gas: 0.011 gwei
+Estimated base fee per gas: 0.005 gwei
+Estimated max priority fee per gas: 0.001 gwei
+
+Estimated total gas used for script: 1455237
+
+Estimated amount required: 0.000016007607 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Deployed contracts (chain 84532):
+  PaymentGateway  0x6618aA98B17946Ee3f717EBa0381D03d2a2bB3Df
+##
+Start verification for (1) contracts
+Start verifying contract `0x6618aA98B17946Ee3f717EBa0381D03d2a2bB3Df` deployed on base-sepolia
+EVM version: cancun
+Compiler version: 0.8.24
+Optimizations:    200
+Constructor args: 0000000000000000000000004b2d60eb9366faa9fc5f2ce2fc4bb1567858ca59000000000000000000000000e82afba88b4ead3b56ae7730ed45ca6a0b9515c60000000000000000000000003e92219a4cd8fefa888ef2cb2cb11a5b57b9675a00000000000000000000000000000000000000000000000000000000000000fa
+
+Verifying on sourcify...
+Submitting verification for [PaymentGateway] 0x6618aA98B17946Ee3f717EBa0381D03d2a2bB3Df.
+Submitted contract for verification:
+	Verification Job ID: `7b8c1ee7-635a-44fb-859f-a28d087dc53d`
+	URL: https://sourcify.dev/server/verify-ui/jobs/7b8c1ee7-635a-44fb-859f-a28d087dc53d
+
+Waiting for sourcify verification result...
+Warning: Verification is still pending...; waiting 5 seconds before trying again (4 tries remaining)
+Contract successfully verified:
+Status: `exact_match`
+All (1) contracts were verified!
+
+Transactions saved to: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela/broadcast/DeployGateway.s.sol/84532/run-latest.json
+
+Sensitive values saved to: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela/cache/DeployGateway.s.sol/84532/run-latest.json
+

@@ -6,7 +6,8 @@
 |---|---|
 | PagoToken | `0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59` |
 | PaymentReceipt | `0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6` |
-| PaymentGateway | `0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb` |
+| PaymentGateway (v1, Parte A) | `0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb` |
+| PaymentGateway v2 (con reembolsos, el que usa el frontend) | `0x6618aA98B17946Ee3f717EBa0381D03d2a2bB3Df` |
 
 ## Parte A: deploy completo con `script/Deploy.s.sol`
 
@@ -59,8 +60,11 @@ representativo de mainnet: solo se usa como proporción entre transacciones.
 | pay (app, smart account) | 389.506 | [Base Sepolia](https://sepolia.basescan.org/tx/0x0ca3a57339b0ab295c710dca591644119112804d5f2751fc17a97472abfba5e2) | 0,00011646 | 0,1697 | 0,000001953 | 0,002846 | 60× |
 | withdraw (comercio) | 43.541 | forge --gas-report (promedio) | 0,00001302 | 0,0190 | 0,000000221 | 0,000323 | 59× |
 | withdrawFees (owner) | 51.481 | forge --gas-report (promedio) | 0,00001539 | 0,0224 | 0,000000261 | 0,000380 | 59× |
+| pay (v2, guarda el pago) | 324.000 | [Base Sepolia](https://sepolia.basescan.org/tx/0xa1d1466f6c63763bd24f5d230b53ba0cbf2c37517d31cf8edcb6b7459b776aec) | 0,00009688 | 0,1412 | 0,000001624 | 0,002366 | 60× |
+| refund (v2, comercio) | 50.845 | [Base Sepolia](https://sepolia.basescan.org/tx/0xf59f696b1d3425c2c0663b5af352b0e16b581670a001a20f7772668a58ea86c0) | 0,00001520 | 0,0222 | 0,000000258 | 0,000376 | 59× |
 
 Las filas «app, smart account» son el mismo approve y pay hechos desde la interfaz con una wallet de cuenta inteligente, que suma el costo de su contrato intermediario.
+Las filas «v2» son del gateway con reembolsos (extensión): `pay` sube ~11 k de gas porque guarda los datos del pago para poder reembolsarlo.
 
 ### Escenario de negocio: 1.000 pagos
 
@@ -81,3 +85,18 @@ y sigue siendo despreciable aunque el gas se multiplique. En este diseño el gas
 solo paga `withdraw`, que gracias al patrón pull hace una vez para muchos pagos. En Ethereum el comercio tendría que subsidiarlo
 (meta-transacciones o paymaster) o poner un monto mínimo; en Base el pagador lo puede absorber sin notarlo, o el comercio lo puede
 patrocinar con un paymaster para mejorar la experiencia. `payWithPermit` ahorraría además la transacción de `approve`.
+
+## Extensión: reembolsos con plazo
+
+`refund(orderRef)` en `PaymentGateway`: el comercio puede devolver el neto de un pago al pagador dentro de los 7 días
+(`REFUND_WINDOW`). La comisión no se devuelve. Se descuenta del saldo pendiente del comercio (si ya retiró, revierte con
+`InsufficientPending`), no se puede reembolsar dos veces y funciona aunque la pasarela esté pausada. Emite `Refunded`.
+
+- Tests: 8 nuevos (incluye fuzz y el borde del último segundo del plazo) y una acción `refund` en el handler de invariantes;
+  50 tests en total, cobertura de `PaymentGateway.sol` 100 % (`pasarela/lab7-coverage.txt`, `pasarela/lab7-gas-report.txt`).
+- Deploy del gateway v2 con `script/DeployGateway.s.sol` (mismo token y NFT; `setMinter` pasa al v2), verificado en Sourcify.
+  Script: `pasarela/lab7-refund.sh`.
+- Prueba en Base Sepolia (pagador y comercio = `0x3E92…675A`, para poder reembolsar con la misma cuenta):
+  - pay 10 PAGO: [`0xa1d1466f…6aec`](https://sepolia.basescan.org/tx/0xa1d1466f6c63763bd24f5d230b53ba0cbf2c37517d31cf8edcb6b7459b776aec)
+  - refund 9,75 PAGO: [`0xf59f696b…86c0`](https://sepolia.basescan.org/tx/0xf59f696b1d3425c2c0663b5af352b0e16b581670a001a20f7772668a58ea86c0)
+  - Después: `payments(orden).refunded` = true, `pending(comercio)` = 0, `minter()` = gateway v2.

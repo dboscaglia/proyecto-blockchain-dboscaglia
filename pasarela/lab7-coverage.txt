@@ -1,0 +1,112 @@
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+Compiling 72 files with Solc 0.8.24
+Solc 0.8.24 finished in 1.73s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> script/DeployImplantTraceToken.s.sol:10:12:
+   |
+10 |         (, address deployer,) = vm.readCallers();
+   |            ^^^^^^^^^^^^^^^^
+
+Analysing contracts...
+Running tests...
+
+Ran 2 tests for test/ImplantTraceToken.t.sol:ImplantTraceTokenTest
+[PASS] test_MintAndTokenURI() (gas: 138699)
+[PASS] test_RevertWhen_MintNotOwner() (gas: 37351)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.32ms (766.69µs CPU time)
+
+Ran 25 tests for test/PaymentGateway.t.sol:PaymentGatewayTest
+[PASS] testFuzz_pay_splitsAmountExactly(uint256,uint16) (runs: 256, μ: 484770, ~: 488814)
+[PASS] testFuzz_refund_withinWindow(uint256,uint256) (runs: 256, μ: 527330, ~: 528588)
+[PASS] testFuzz_withdraw_onlyOwnBalance(address) (runs: 256, μ: 459802, ~: 459802)
+[PASS] test_RevertWhen_FeeTooHigh() (gas: 595764)
+[PASS] test_RevertWhen_NoAllowance() (gas: 165990)
+[PASS] test_RevertWhen_NonOwnerSetsFee() (gas: 36182)
+[PASS] test_RevertWhen_OrderAlreadyPaid() (gas: 509882)
+[PASS] test_RevertWhen_Paused() (gas: 123990)
+[PASS] test_RevertWhen_PermitExpired() (gas: 458601)
+[PASS] test_RevertWhen_RefundAfterMerchantWithdrew() (gas: 522406)
+[PASS] test_RevertWhen_RefundAfterWindow() (gas: 470174)
+[PASS] test_RevertWhen_RefundByNonMerchant() (gas: 458911)
+[PASS] test_RevertWhen_RefundTwice() (gas: 512152)
+[PASS] test_RevertWhen_RefundUnknownOrder() (gas: 41151)
+[PASS] test_RevertWhen_WithdrawFeesInvalid() (gas: 73904)
+[PASS] test_RevertWhen_ZeroAmountOrZeroMerchant() (gas: 78041)
+[PASS] test_payWithPermit_fallsBackToAllowance() (gas: 460518)
+[PASS] test_payWithPermit_validSignature() (gas: 715503)
+[PASS] test_pay_creditsMerchantAndMintsReceipt() (gas: 469674)
+[PASS] test_pay_emitsPaymentReceived() (gas: 429564)
+[PASS] test_refund_returnsNetToPayer() (gas: 524483)
+[PASS] test_refund_worksAtLastSecondOfWindow() (gas: 488930)
+[PASS] test_unpause_allowsPayAgain() (gas: 488653)
+[PASS] test_withdrawFees_onlyOwner() (gas: 529219)
+[PASS] test_withdraw_thenNothingToWithdraw() (gas: 536551)
+Suite result: ok. 25 passed; 0 failed; 0 skipped; finished in 1.44s (2.36s CPU time)
+
+Ran 15 tests for test/PagoToken.t.sol:PagoTokenTest
+[PASS] testFuzz_Transfer(uint256) (runs: 256, μ: 90281, ~: 92185)
+[PASS] test_ApproveAndTransferFrom() (gas: 135696)
+[PASS] test_ApproveEmitsEvent() (gas: 67799)
+[PASS] test_EmitTransferEvent() (gas: 68395)
+[PASS] test_InitialSupplyGoesToOwner() (gas: 18454)
+[PASS] test_Metadata() (gas: 42057)
+[PASS] test_OwnerCanMint() (gas: 78993)
+[PASS] test_Permit() (gas: 116677)
+[PASS] test_RevertWhen_NonOwnerMints() (gas: 37083)
+[PASS] test_RevertWhen_PermitExpired() (gas: 53231)
+[PASS] test_RevertWhen_PermitReplayed() (gas: 140897)
+[PASS] test_RevertWhen_TransferFromExceedsAllowance() (gas: 90004)
+[PASS] test_RevertWhen_TransferInsufficientBalance() (gas: 40188)
+[PASS] test_RevertWhen_TransferToZeroAddress() (gas: 34612)
+[PASS] test_Transfer() (gas: 79879)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 1.44s (1.44s CPU time)
+
+Ran 7 tests for test/PaymentReceipt.t.sol:PaymentReceiptTest
+[PASS] testFuzz_IdsAreSequential(uint8) (runs: 256, μ: 7409644, ~: 903075)
+[PASS] test_EmitReceiptIssued() (gas: 192210)
+[PASS] test_MinterMintsReceipt() (gas: 215247)
+[PASS] test_RevertWhen_NonMinterMints() (gas: 66800)
+[PASS] test_RevertWhen_NonOwnerSetsMinterOrURI() (gas: 63672)
+[PASS] test_RevertWhen_QueryingNonExistentToken() (gas: 11590)
+[PASS] test_SetMinterEmitsEvent() (gas: 50792)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 1.44s (1.44s CPU time)
+
+Ran 1 test for test/PaymentGateway.invariant.t.sol:PaymentGatewayInvariantTest
+[PASS]
+PaymentGatewayInvariantTest invariants:
+[PASS] invariant_balanceMatchesAccounting
+[PASS] invariant_solvent
+ PaymentGatewayInvariantTest invariants (runs: 64, calls: 3200, reverts: 0)
+
+╭----------------+--------------+-------+---------+----------╮
+| Contract       | Selector     | Calls | Reverts | Discards |
++============================================================+
+| GatewayHandler | pay          | 821   | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| GatewayHandler | refund       | 753   | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| GatewayHandler | withdraw     | 815   | 0       | 0        |
+|----------------+--------------+-------+---------+----------|
+| GatewayHandler | withdrawFees | 811   | 0       | 0        |
+╰----------------+--------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.92s (2.92s CPU time)
+
+Ran 5 test suites in 2.94s (7.24s CPU time): 50 tests passed, 0 failed, 0 skipped (50 total tests)
+
+╭---------------------------+-----------------+-----------------+-----------------+----------------╮
+| File                      | % Lines         | % Statements    | % Branches      | % Funcs        |
++==================================================================================================+
+| src/ImplantTraceToken.sol | 75.00% (6/8)    | 66.67% (4/6)    | N/A (0/0)       | 75.00% (3/4)   |
+|---------------------------+-----------------+-----------------+-----------------+----------------|
+| src/PagoToken.sol         | 100.00% (6/6)   | 100.00% (3/3)   | N/A (0/0)       | 100.00% (3/3)  |
+|---------------------------+-----------------+-----------------+-----------------+----------------|
+| src/PaymentGateway.sol    | 100.00% (55/55) | 100.00% (64/64) | 100.00% (15/15) | 100.00% (9/9)  |
+|---------------------------+-----------------+-----------------+-----------------+----------------|
+| src/PaymentReceipt.sol    | 87.50% (14/16)  | 84.62% (11/13)  | 100.00% (1/1)   | 83.33% (5/6)   |
+|---------------------------+-----------------+-----------------+-----------------+----------------|
+| Total                     | 95.29% (81/85)  | 95.35% (82/86)  | 100.00% (16/16) | 90.91% (20/22) |
+╰---------------------------+-----------------+-----------------+-----------------+----------------╯

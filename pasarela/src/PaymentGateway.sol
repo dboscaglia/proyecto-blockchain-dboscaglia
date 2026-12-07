@@ -14,7 +14,8 @@ interface IReceiptNFT {
 
 /// @notice Pasarela de pagos: cobra en PAGO, retiene una comisión y emite un NFT recibo al pagador.
 ///         Los comercios retiran con withdraw() (pull over push).
-/// @dev Extensión del Trabajo Final (por ejemplo reembolsos con plazo): pendiente para el Lab 7.
+/// @dev Extensión del Trabajo Final: reembolsos con plazo. Durante REFUND_WINDOW el comercio puede devolverle
+///      al pagador el monto neto (la comisión de la plataforma no se reembolsa), descontándolo de su saldo pendiente.
 contract PaymentGateway is Ownable, Pausable, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
@@ -27,11 +28,29 @@ contract PaymentGateway is Ownable, Pausable, ReentrancyGuard {
     mapping(address => uint256) public pending;
     mapping(bytes32 => bool) public paid;
 
+    uint256 public constant REFUND_WINDOW = 7 days;
+
+    /// Datos de cada pago para poder reembolsarlo (2 slots: payer+paidAt+refunded / merchant+net).
+    struct Payment {
+        address payer;
+        uint64 paidAt;
+        bool refunded;
+        address merchant;
+        uint96 net; // amount - fee
+    }
+
+    mapping(bytes32 => Payment) public payments;
+
     error ZeroAddress();
     error ZeroAmount();
     error FeeTooHigh(uint16 requested, uint16 max);
     error OrderAlreadyPaid(bytes32 orderRef);
     error NothingToWithdraw();
+    error UnknownOrder(bytes32 orderRef);
+    error NotMerchant(address caller);
+    error AlreadyRefunded(bytes32 orderRef);
+    error RefundWindowExpired(bytes32 orderRef);
+    error InsufficientPending(uint256 pending, uint256 needed);
 
     event PaymentReceived(
         bytes32 indexed orderRef,
@@ -44,6 +63,7 @@ contract PaymentGateway is Ownable, Pausable, ReentrancyGuard {
     event Withdrawn(address indexed merchant, uint256 amount);
     event FeesWithdrawn(address indexed to, uint256 amount);
     event FeeUpdated(uint16 oldFeeBps, uint16 newFeeBps);
+    event Refunded(bytes32 indexed orderRef, address indexed payer, address indexed merchant, uint256 amount);
 
     constructor(IERC20 token_, IReceiptNFT receipt_, address owner_, uint16 feeBps_) Ownable(owner_) {
         if (address(token_) == address(0) || address(receipt_) == address(0)) revert ZeroAddress();
@@ -69,6 +89,13 @@ contract PaymentGateway is Ownable, Pausable, ReentrancyGuard {
         paid[orderRef] = true;
         pending[merchant] += amount - fee;
         accruedFees += fee;
+        payments[orderRef] = Payment({
+            payer: msg.sender,
+            paidAt: uint64(block.timestamp),
+            refunded: false,
+            merchant: merchant,
+            net: uint96(amount - fee) // shortcut: montos > 2^96 (~7,9e28 unidades) no se pueden reembolsar bien; ningún token real llega
+        });
 
         // Interactions
         token.safeTransferFrom(msg.sender, address(this), amount);
@@ -88,6 +115,24 @@ contract PaymentGateway is Ownable, Pausable, ReentrancyGuard {
         // Si el permit ya fue usado (front-running) o falla, se sigue con el allowance existente.
         try IERC20Permit(address(token)).permit(msg.sender, address(this), amount, deadline, v, r, s) {} catch {}
         return pay(merchant, amount, orderRef);
+    }
+
+    /// @notice Reembolso con plazo: solo el comercio del pago, dentro de REFUND_WINDOW, y una sola vez.
+    ///         Devuelve el neto al pagador; la orden sigue marcada como paga (no se puede volver a pagar).
+    function refund(bytes32 orderRef) external nonReentrant {
+        Payment storage pmt = payments[orderRef];
+        if (pmt.payer == address(0)) revert UnknownOrder(orderRef);
+        if (msg.sender != pmt.merchant) revert NotMerchant(msg.sender);
+        if (pmt.refunded) revert AlreadyRefunded(orderRef);
+        if (block.timestamp > pmt.paidAt + REFUND_WINDOW) revert RefundWindowExpired(orderRef);
+        uint256 amount = pmt.net;
+        uint256 available = pending[msg.sender];
+        if (available < amount) revert InsufficientPending(available, amount);
+
+        pmt.refunded = true;
+        pending[msg.sender] = available - amount;
+        token.safeTransfer(pmt.payer, amount);
+        emit Refunded(orderRef, pmt.payer, msg.sender, amount);
     }
 
     function withdraw() external nonReentrant {

@@ -230,4 +230,79 @@ contract PaymentGatewayTest is Test {
         gw.withdraw();
         assertEq(gw.pending(merchant), 97.5e18);
     }
+
+    // --- Extensión: reembolsos con plazo ---
+
+    function test_refund_returnsNetToPayer() public {
+        _pay(100e18, "order-1");
+        vm.expectEmit(true, true, true, true, address(gw));
+        emit PaymentGateway.Refunded("order-1", alice, merchant, 97.5e18);
+        vm.prank(merchant);
+        gw.refund("order-1");
+
+        assertEq(token.balanceOf(alice), 1_000e18 - 2.5e18); // solo pierde la comisión
+        assertEq(gw.pending(merchant), 0);
+        assertEq(gw.accruedFees(), 2.5e18);
+        (,, bool refunded,,) = gw.payments("order-1");
+        assertTrue(refunded);
+        assertTrue(gw.paid("order-1")); // la orden no se puede volver a pagar
+    }
+
+    function test_refund_worksAtLastSecondOfWindow() public {
+        _pay(100e18, "order-1");
+        vm.warp(block.timestamp + gw.REFUND_WINDOW());
+        vm.prank(merchant);
+        gw.refund("order-1");
+    }
+
+    function test_RevertWhen_RefundAfterWindow() public {
+        _pay(100e18, "order-1");
+        vm.warp(block.timestamp + gw.REFUND_WINDOW() + 1);
+        vm.prank(merchant);
+        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.RefundWindowExpired.selector, bytes32("order-1")));
+        gw.refund("order-1");
+    }
+
+    function test_RevertWhen_RefundByNonMerchant() public {
+        _pay(100e18, "order-1");
+        vm.prank(alice);
+        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.NotMerchant.selector, alice));
+        gw.refund("order-1");
+    }
+
+    function test_RevertWhen_RefundTwice() public {
+        _pay(100e18, "order-1");
+        vm.startPrank(merchant);
+        gw.refund("order-1");
+        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.AlreadyRefunded.selector, bytes32("order-1")));
+        gw.refund("order-1");
+        vm.stopPrank();
+    }
+
+    function test_RevertWhen_RefundUnknownOrder() public {
+        vm.prank(merchant);
+        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.UnknownOrder.selector, bytes32("nada")));
+        gw.refund("nada");
+    }
+
+    function test_RevertWhen_RefundAfterMerchantWithdrew() public {
+        _pay(100e18, "order-1");
+        vm.startPrank(merchant);
+        gw.withdraw();
+        vm.expectRevert(abi.encodeWithSelector(PaymentGateway.InsufficientPending.selector, 0, 97.5e18));
+        gw.refund("order-1");
+        vm.stopPrank();
+    }
+
+    function testFuzz_refund_withinWindow(uint256 amount, uint256 elapsed) public {
+        amount = bound(amount, 1, 1_000e18);
+        elapsed = bound(elapsed, 0, gw.REFUND_WINDOW());
+        _pay(amount, "order-1");
+        uint256 net = gw.pending(merchant);
+        vm.warp(block.timestamp + elapsed);
+        vm.prank(merchant);
+        gw.refund("order-1");
+        assertEq(token.balanceOf(alice), 1_000e18 - (amount - net));
+        assertEq(token.balanceOf(address(gw)), gw.accruedFees());
+    }
 }

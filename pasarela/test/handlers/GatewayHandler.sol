@@ -18,6 +18,7 @@ contract GatewayHandler is Test {
     uint256 public totalPaid;
     uint256 public totalWithdrawn;
     uint256 private _nonce;
+    bytes32[] private _orders;
 
     constructor(IERC20 token_, PaymentGateway gw_, address owner_) {
         token = token_;
@@ -47,7 +48,9 @@ contract GatewayHandler is Test {
         deal(address(token), payer, token.balanceOf(payer) + amount);
         vm.startPrank(payer);
         token.approve(address(gw), amount);
-        gw.pay(merchant, amount, keccak256(abi.encode(++_nonce)));
+        bytes32 ref = keccak256(abi.encode(++_nonce));
+        gw.pay(merchant, amount, ref);
+        _orders.push(ref);
         vm.stopPrank();
         totalPaid += amount;
     }
@@ -67,5 +70,17 @@ contract GatewayHandler is Test {
         vm.prank(owner);
         gw.withdrawFees(owner);
         totalWithdrawn += amount;
+    }
+
+    /// Extensión: el comercio reembolsa una orden si todavía se puede (dentro del plazo y con saldo).
+    function refund(uint256 orderSeed, uint256 elapsed) external {
+        if (_orders.length == 0) return;
+        bytes32 ref = _orders[orderSeed % _orders.length];
+        (, uint64 paidAt, bool refunded, address merchant, uint96 net) = gw.payments(ref);
+        vm.warp(block.timestamp + bound(elapsed, 0, 2 days));
+        if (refunded || block.timestamp > paidAt + gw.REFUND_WINDOW() || gw.pending(merchant) < net) return;
+        vm.prank(merchant);
+        gw.refund(ref);
+        totalWithdrawn += net;
     }
 }

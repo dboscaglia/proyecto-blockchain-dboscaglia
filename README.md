@@ -71,6 +71,8 @@ Todos verificados en Sourcify (`exact_match`) y visibles con código en Blocksco
 | 4 | timestamp | `PaymentGateway.refund` | Informativo · aceptado | El plazo es de 7 días; la manipulación posible del timestamp (segundos) es irrelevante. |
 | 5 | missing-inheritance | `PaymentReceipt` / `IReceiptNFT` | Informativo | La interfaz mínima vive en el gateway para no acoplar los contratos. |
 
+**Aderyn:** no se pudo correr. Cyfrin lo retiró (diciembre de 2026): el [repositorio](https://github.com/Cyfrin/aderyn) está archivado, sin binarios ni instaladores soportados, y la versión de crates.io fue retirada. El análisis estático del proyecto se hizo con Slither.
+
 La auditoría completa con Slither del Lab 4 está en [`Entrega-Lab4-Auditoria.docx`](Entrega-Lab4-Auditoria.docx).
 
 ## Tests

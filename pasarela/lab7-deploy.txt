@@ -1,0 +1,149 @@
+No files changed, compilation skipped
+Traces:
+  [3655199] Deploy::run()
+    ├─ [0] VM::envAddress("OWNER_ADDRESS") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::startBroadcast()
+    │   └─ ← [Return]
+    ├─ [1095134] → new PagoToken@0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59
+    │   ├─ emit OwnershipTransferred(previousOwner: 0x0000000000000000000000000000000000000000, newOwner: 0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A)
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A, amount: 1000000000000 [1e12])
+    │   └─ ← [Return] 4168 bytes of code
+    ├─ [1438439] → new PaymentReceipt@0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6
+    │   ├─ emit OwnershipTransferred(previousOwner: 0x0000000000000000000000000000000000000000, newOwner: 0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A)
+    │   └─ ← [Return] 6035 bytes of code
+    ├─ [845476] → new PaymentGateway@0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb
+    │   ├─ emit OwnershipTransferred(previousOwner: 0x0000000000000000000000000000000000000000, newOwner: 0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A)
+    │   └─ ← [Return] 3412 bytes of code
+    ├─ [47323] PaymentReceipt::setMinter(PaymentGateway: [0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb])
+    │   ├─ emit MinterUpdated(minter: PaymentGateway: [0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb])
+    │   └─ ← [Stop]
+    ├─ [114199] PaymentReceipt::setReceiptURI("ipfs://bafkreihdch7dp7tvg7ohlrsqyqmdr5kpw4pkcrxwag72zuzrbl22b36r6y")
+    │   └─ ← [Stop]
+    ├─ [0] VM::stopBroadcast()
+    │   └─ ← [Return]
+    ├─ [0] console::log("PagoToken:      ", PagoToken: [0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("PaymentReceipt: ", PaymentReceipt: [0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("PaymentGateway: ", PaymentGateway: [0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb]) [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Return] PagoToken: [0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59], PaymentReceipt: [0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6], PaymentGateway: [0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb]
+
+
+Script ran successfully.
+
+== Return ==
+token: contract PagoToken 0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59
+nft: contract PaymentReceipt 0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6
+gateway: contract PaymentGateway 0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb
+
+== Logs ==
+  PagoToken:       0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59
+  PaymentReceipt:  0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6
+  PaymentGateway:  0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb
+
+## Setting up 1 EVM.
+==========================
+Simulated On-chain Traces:
+
+  [951262] → new PagoToken@0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59
+    ├─ emit OwnershipTransferred(previousOwner: 0x0000000000000000000000000000000000000000, newOwner: 0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A)
+    ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A, amount: 1000000000000 [1e12])
+    └─ ← [Return] 4168 bytes of code
+
+  [1277329] → new PaymentReceipt@0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6
+    ├─ emit OwnershipTransferred(previousOwner: 0x0000000000000000000000000000000000000000, newOwner: 0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A)
+    └─ ← [Return] 6035 bytes of code
+
+  [729996] → new PaymentGateway@0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb
+    ├─ emit OwnershipTransferred(previousOwner: 0x0000000000000000000000000000000000000000, newOwner: 0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A)
+    └─ ← [Return] 3412 bytes of code
+
+  [25903] PaymentReceipt::setMinter(PaymentGateway: [0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb])
+    ├─ emit MinterUpdated(minter: PaymentGateway: [0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb])
+    └─ ← [Stop]
+
+  [91679] PaymentReceipt::setReceiptURI("ipfs://bafkreihdch7dp7tvg7ohlrsqyqmdr5kpw4pkcrxwag72zuzrbl22b36r6y")
+    └─ ← [Stop]
+
+
+==========================
+
+Chain 84532
+
+Estimated max fee per gas: 0.011 gwei
+Estimated base fee per gas: 0.005 gwei
+Estimated max priority fee per gas: 0.001 gwei
+
+Estimated total gas used for script: 4619707
+
+Estimated amount required: 0.000050816777 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Deployed contracts (chain 84532):
+  PagoToken       0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59
+  PaymentReceipt  0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6
+  PaymentGateway  0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb
+##
+Start verification for (3) contracts
+Start verifying contract `0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59` deployed on base-sepolia
+EVM version: cancun
+Compiler version: 0.8.24
+Optimizations:    200
+Constructor args: 0000000000000000000000003e92219a4cd8fefa888ef2cb2cb11a5b57b9675a000000000000000000000000000000000000000000000000000000e8d4a51000
+
+Verifying on sourcify...
+Submitting verification for [PagoToken] 0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59.
+Submitted contract for verification:
+	Verification Job ID: `273747fb-f03a-4cb3-8ec8-aef8325f0c47`
+	URL: https://sourcify.dev/server/verify-ui/jobs/273747fb-f03a-4cb3-8ec8-aef8325f0c47
+
+Waiting for sourcify verification result...
+Warning: Verification is still pending...; waiting 5 seconds before trying again (4 tries remaining)
+Contract successfully verified:
+Status: `exact_match`
+Start verifying contract `0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6` deployed on base-sepolia
+EVM version: cancun
+Compiler version: 0.8.24
+Optimizations:    200
+Constructor args: 0000000000000000000000003e92219a4cd8fefa888ef2cb2cb11a5b57b9675a
+
+Verifying on sourcify...
+Submitting verification for [PaymentReceipt] 0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6.
+Submitted contract for verification:
+	Verification Job ID: `5247382f-f350-464e-bf15-681f23bce6f5`
+	URL: https://sourcify.dev/server/verify-ui/jobs/5247382f-f350-464e-bf15-681f23bce6f5
+
+Waiting for sourcify verification result...
+Warning: Verification is still pending...; waiting 5 seconds before trying again (4 tries remaining)
+Contract successfully verified:
+Status: `exact_match`
+Start verifying contract `0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb` deployed on base-sepolia
+EVM version: cancun
+Compiler version: 0.8.24
+Optimizations:    200
+Constructor args: 0000000000000000000000004b2d60eb9366faa9fc5f2ce2fc4bb1567858ca59000000000000000000000000e82afba88b4ead3b56ae7730ed45ca6a0b9515c60000000000000000000000003e92219a4cd8fefa888ef2cb2cb11a5b57b9675a00000000000000000000000000000000000000000000000000000000000000fa
+
+Verifying on sourcify...
+Submitting verification for [PaymentGateway] 0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb.
+Submitted contract for verification:
+	Verification Job ID: `3b4f4c1a-e930-44db-a7d3-6b6c6355e1d7`
+	URL: https://sourcify.dev/server/verify-ui/jobs/3b4f4c1a-e930-44db-a7d3-6b6c6355e1d7
+
+Waiting for sourcify verification result...
+Warning: Verification is still pending...; waiting 5 seconds before trying again (4 tries remaining)
+Contract successfully verified:
+Status: `exact_match`
+All (3) contracts were verified!
+
+Transactions saved to: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela/broadcast/Deploy.s.sol/84532/run-latest.json
+
+Sensitive values saved to: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela/cache/Deploy.s.sol/84532/run-latest.json
+

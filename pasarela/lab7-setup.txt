@@ -1,0 +1,4 @@
+$ cast wallet address --account curso-dapps
+0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A
+$ git check-ignore .env
+.env

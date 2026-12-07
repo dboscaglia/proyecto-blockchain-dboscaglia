@@ -4,11 +4,22 @@
 
 | Contrato | Dirección |
 |---|---|
-| PagoToken | `0x492460513C457bcEF342681e8112ecA4aD69BdCC` |
-| PaymentReceipt | `0x35D2080f06c450ec9E74607f3683304e9760703d` |
-| PaymentGateway | `0xA974E07236C7F0C3E7CC311b7036209027f0c798` |
+| PagoToken | `0x4B2d60eB9366FAA9FC5f2cE2fC4bb1567858cA59` |
+| PaymentReceipt | `0xe82AFba88B4EAd3b56ae7730ed45Ca6a0B9515C6` |
+| PaymentGateway | `0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb` |
 
-## Gas medido en transacciones reales
+## Parte A: deploy completo con `script/Deploy.s.sol`
+
+`forge script ... --broadcast --verify --verifier sourcify -vvvv` → `All (3) contracts were verified!`
+(salida en `pasarela/lab7-deploy.txt`, hashes en `pasarela/broadcast/Deploy.s.sol/84532/run-latest.json`).
+
+Pago de prueba con cast (10 PAGO al comercio `0x…bEEF`, orden `lab7-orden-1`):
+- mint: `0xc00e87e1d801126f676368ee0107c8000d0acf0696325ac12b2267d4016fbda8`
+- approve: `0xe4327ddd78382c46272f1b7627546a52d7da3fe3b8427c60d62487b73315e98d`
+- pay: `0x2bb2f21edf008b257213c8b2989d74ccf7f10439578ec0e2b2d40962f7f7b20a`
+- `minter()` = gateway; recibo #0 a `0x3E92…675A` con el URI del Lab 3; `pending(comercio)` = 9,75 PAGO; `accruedFees` = 0,25 PAGO.
+
+## Gas medido en transacciones reales (deploy del Lab 5)
 
 Gas usado según `cast receipt`. El costo incluye la comisión de L2 (gasUsed × precio) y la de L1 (l1Fee).
 Precio de gas en Base Sepolia: 0,005–0,006 gwei.

@@ -1,0 +1,10 @@
+$ cast call $NFT "minter()(address)"
+0xd40f0E881A849Ffe8aAB9e9000F4b502253B88eb
+$ cast call $NFT "ownerOf(uint256)(address)" 0
+0x3E92219A4CD8FEfa888ef2Cb2cb11a5b57B9675A
+$ cast call $NFT "tokenURI(uint256)(string)" 0
+"ipfs://bafkreihdch7dp7tvg7ohlrsqyqmdr5kpw4pkcrxwag72zuzrbl22b36r6y"
+$ cast call $GATEWAY "pending(address)(uint256)" 0x000000000000000000000000000000000000bEEF
+9750000 [9.75e6]
+$ cast call $GATEWAY "accruedFees()(uint256)"
+250000 [2.5e5]

@@ -76,4 +76,11 @@ contract PaymentReceiptTest is Test {
         vm.expectRevert();
         receipt.ownerOf(999);
     }
+
+    function test_supportsInterface_ERC721AndMetadata() public view {
+        assertTrue(receipt.supportsInterface(0x80ac58cd)); // ERC-721
+        assertTrue(receipt.supportsInterface(0x5b5e139f)); // ERC-721 Metadata
+        assertTrue(receipt.supportsInterface(0x49064906)); // ERC-4906 (URIStorage)
+        assertFalse(receipt.supportsInterface(0xffffffff));
+    }
 }

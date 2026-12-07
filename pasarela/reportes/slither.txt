@@ -1,0 +1,41 @@
+'forge clean' running (wd: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /mnt/c/Users/Diego B/Desktop/Clon/proyecto-blockchain-dboscaglia/pasarela)
+INFO:Detectors:
+Detector: missing-zero-check
+PaymentReceipt.setMinter(address).newMinter (src/PaymentReceipt.sol#26) lacks a zero-check on :
+		- minter = newMinter (src/PaymentReceipt.sol#27)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-benign
+Reentrancy in PaymentGateway.payWithPermit(address,uint256,bytes32,uint256,uint8,bytes32,bytes32) (src/PaymentGateway.sol#106-118):
+	External calls:
+	- IERC20Permit(address(token)).permit(msg.sender,address(this),amount,deadline,v,r,s) (src/PaymentGateway.sol#116)
+	- pay(merchant,amount,orderRef) (src/PaymentGateway.sol#117)
+		- receiptId = receipt.mintReceipt(msg.sender) (src/PaymentGateway.sol#102)
+	State variables written after the call(s):
+	- pay(merchant,amount,orderRef) (src/PaymentGateway.sol#117)
+		- payments[orderRef] = Payment({payer:msg.sender,paidAt:uint64(block.timestamp),refunded:false,merchant:merchant,net:uint96(amount - fee)}) (src/PaymentGateway.sol#92-98)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in PaymentGateway.payWithPermit(address,uint256,bytes32,uint256,uint8,bytes32,bytes32) (src/PaymentGateway.sol#106-118):
+	External calls:
+	- IERC20Permit(address(token)).permit(msg.sender,address(this),amount,deadline,v,r,s) (src/PaymentGateway.sol#116)
+	- pay(merchant,amount,orderRef) (src/PaymentGateway.sol#117)
+		- receiptId = receipt.mintReceipt(msg.sender) (src/PaymentGateway.sol#102)
+	Event emitted after the call(s):
+	- PaymentReceived(orderRef,msg.sender,merchant,amount,fee,receiptId) (src/PaymentGateway.sol#103)
+		- pay(merchant,amount,orderRef) (src/PaymentGateway.sol#117)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: timestamp
+PaymentGateway.refund(bytes32) (src/PaymentGateway.sol#122-136) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > pmt.paidAt + REFUND_WINDOW (src/PaymentGateway.sol#127)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: missing-inheritance
+PaymentReceipt (src/PaymentReceipt.sol#9-46) should inherit from IReceiptNFT (src/PaymentGateway.sol#11-13)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+INFO:Slither:. analyzed (41 contracts with 102 detectors), 5 result(s) found

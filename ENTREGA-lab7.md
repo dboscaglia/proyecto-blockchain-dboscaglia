@@ -101,3 +101,20 @@ patrocinar con un paymaster para mejorar la experiencia. `payWithPermit` ahorrar
   - refund 9,75 PAGO: [`0xf59f696b…86c0`](https://sepolia.basescan.org/tx/0xf59f696b1d3425c2c0663b5af352b0e16b581670a001a20f7772668a58ea86c0)
   - Después: `payments(orden).refunded` = true, `pending(comercio)` = 0, `minter()` = gateway v2.
 - Pago desde la URL de Vercel con el gateway v2 (frontend actualizado): [`0x55c2aea0…d808`](https://sepolia.basescan.org/tx/0x55c2aea0983a350f6d449b2e806de016a23f75b9435039ea0c33eb6a0e95d808)
+
+## Respuestas
+
+**1. ¿Qué parte del costo de una transacción en Base depende de Ethereum y por qué?**
+El L1 data fee. Base es un rollup de OP Stack: publica los datos de cada transacción (comprimidos, como blobs) en Ethereum para heredar su seguridad y disponibilidad de datos, y le cobra al usuario ese espacio. Depende del base fee y del blob fee de Ethereum y del tamaño de la transacción: por eso un deploy paga mucho más L1 fee que un `approve`. Se ve en el recibo como `l1Fee`.
+
+**2. ¿Por qué no podés usar el precio de gas de la testnet para estimar costos de producción?**
+Porque en la testnet el ETH no vale nada, casi no hay demanda de espacio y el precio del gas está en el mínimo; el precio de los blobs de Sepolia tampoco refleja el de Ethereum. Lo único que se traslada es el gasUsed, porque la EVM ejecuta igual. El precio del gas, el L1 fee y el precio del ETH hay que tomarlos de mainnet el día del cálculo, con fuente.
+
+**3. ¿Qué operación de tu DApp es la más cara en gas y cómo podrías reducirla?**
+Sin contar los deploys, `pay` (~324 k de gas en la v2): la mayor parte es acuñar el NFT de recibo y guardar su URI completa por token, y en la v2 también guardar los datos del pago para el reembolso. Se reduce devolviendo una URI común en `tokenURI` en vez de guardarla por token, usando `_mint` en lugar de `_safeMint`, empaquetando mejor el struct del pago y usando `payWithPermit` para ahorrar el `approve` (~46 k).
+
+**4. ¿Qué riesgos nuevos introduce operar en una L2 frente a Ethereum mainnet?**
+El secuenciador es centralizado: puede caerse o censurar (queda la vía lenta de forzar la inclusión desde L1). Los retiros a L1 dependen del bridge y tienen 7 días de desafío. Los contratos del sistema son actualizables por un multisig o consejo de seguridad. El L1 fee varía con la congestión de Ethereum y puede haber reorgs antes de la finalidad en L1.
+
+**5. ¿Qué cambiarías en el deploy para llevarlo a mainnet de forma segura?**
+El owner pasaría a un multisig (Safe) con timelock para mint, comisión y pausa, y el script le transferiría la propiedad al final. Antes: auditoría, ensayo sobre un fork de mainnet (`anvil --fork-url`) y chequeo del `chainId` en el script. Usaría una stablecoin real (USDC) en lugar de un token con mint ilimitado, una wallet de hardware para el deploy y un plan de respuesta a incidentes con `pause`.

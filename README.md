@@ -71,7 +71,20 @@ Todos verificados en Sourcify (`exact_match`) y visibles con código en Blocksco
 | 4 | timestamp | `PaymentGateway.refund` | Informativo · aceptado | El plazo es de 7 días; la manipulación posible del timestamp (segundos) es irrelevante. |
 | 5 | missing-inheritance | `PaymentReceipt` / `IReceiptNFT` | Informativo | La interfaz mínima vive en el gateway para no acoplar los contratos. |
 
-**Aderyn:** no se pudo correr. Cyfrin lo retiró: el [repositorio](https://github.com/Cyfrin/aderyn) está archivado, sin binarios ni instaladores soportados, y la versión de crates.io fue retirada. El análisis estático del proyecto se hizo con Slither.
+### Aderyn ([salida completa](pasarela/reportes/aderyn.md))
+
+Aderyn fue retirado por Cyfrin (repositorio archivado, sin binarios), así que se compiló desde el código fuente (v0.6.8, `cargo build --release`). `aderyn . --src src` → 1 High y 7 Low:
+
+| # | Hallazgo | Dónde | Clasificación | Justificación |
+|---|---|---|---|---|
+| H-1 | Storage array edited with memory | `PaymentReceipt.mintReceipt` (`_setTokenURI(tokenId, receiptURI)`) | Falso positivo | Se pasa el URI común (storage) a un parámetro `memory` a propósito: se copia el valor y se guarda en el token. No se busca modificar `receiptURI`; los tests verifican el `tokenURI` de cada recibo. |
+| L-1 | Centralization risk | `onlyOwner` en token, NFT y gateway | Aceptado (por diseño) | En mainnet el owner sería un multisig con timelock. |
+| L-2 | Large numeric literal | `amount * feeBps / 10_000` | Informativo | Es la base de puntos básicos; ya usa separador `_`. |
+| L-3 | `nonReentrant` no es el primer modificador | `pay`, `withdrawFees` | Informativo | Los modificadores previos (`whenNotPaused`, `onlyOwner`) no hacen llamadas externas. |
+| L-4 | PUSH0 opcode | `pragma ^0.8.24` | No aplica | Base soporta PUSH0 (Shanghai). |
+| L-5 | State change without event | `PaymentReceipt.setReceiptURI` | Bajo · aceptado | Solo owner; mejora posible: emitir un evento. |
+| L-6 | Address set without checks | `PaymentReceipt.setMinter` | Bajo · aceptado | Igual que el hallazgo 1 de Slither. |
+| L-7 | Pragma no fijo | `^0.8.24` | Informativo | Se compila siempre con `solc = 0.8.24` (foundry.toml); para mainnet conviene fijarlo. |
 
 La auditoría completa con Slither del Lab 4 está en [`Entrega-Lab4-Auditoria.docx`](Entrega-Lab4-Auditoria.docx).
 

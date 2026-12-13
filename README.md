@@ -77,7 +77,7 @@ Aderyn fue retirado por Cyfrin (repositorio archivado, sin binarios), así que s
 
 | # | Hallazgo | Dónde | Clasificación | Justificación |
 |---|---|---|---|---|
-| H-1 | Storage array edited with memory | `PaymentReceipt.mintReceipt` (`_setTokenURI(tokenId, receiptURI)`) | Falso positivo | Se pasa el URI común (storage) a un parámetro `memory` a propósito: se copia el valor y se guarda en el token. No se busca modificar `receiptURI`; los tests verifican el `tokenURI` de cada recibo. |
+| H-1 | Storage array edited with memory | `PaymentReceipt.mintReceipt` (`_setTokenURI(tokenId, receiptURI)`) | Falso positivo | Se pasa el URI común (storage) a un parámetro `memory` a propósito: se copia el valor y se guarda en el token. No se busca modificar `receiptURI`; un test verifica el `tokenURI` del recibo acuñado. |
 | L-1 | Centralization risk | `onlyOwner` en token, NFT y gateway | Aceptado (por diseño) | En mainnet el owner sería un multisig con timelock. |
 | L-2 | Large numeric literal | `amount * feeBps / 10_000` | Informativo | Es la base de puntos básicos; ya usa separador `_`. |
 | L-3 | `nonReentrant` no es el primer modificador | `pay`, `withdrawFees` | Informativo | Los modificadores previos (`whenNotPaused`, `onlyOwner`) no hacen llamadas externas. |

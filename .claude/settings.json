@@ -5,6 +5,12 @@
         "source": "github",
         "repo": "Motionsites-AI/claude-skill"
       }
+    },
+    "demolab": {
+      "source": {
+        "source": "github",
+        "repo": "google-gemini/demolab"
+      }
     }
   },
   "enabledPlugins": {
